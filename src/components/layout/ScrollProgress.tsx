@@ -48,7 +48,7 @@ export function ScrollProgress() {
         />
       </div>
 
-      <div className="glass-nav flex flex-col gap-2 items-end pointer-events-auto p-2">
+      <div className="flex flex-col gap-3 items-end pointer-events-auto">
         {sections.map((s, i) => (
           <button
             key={s.id}
@@ -56,9 +56,9 @@ export function ScrollProgress() {
             onClick={() => {
               document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth" });
             }}
-            className={`text-[9px] tracking-[0.2em] uppercase transition-all duration-500 px-2 py-1 rounded-sm ${
+            className={`text-[9px] tracking-[0.2em] uppercase transition-all duration-500 bg-white/80 backdrop-blur-sm px-1 ${
               active === i
-                ? "text-text-primary glass-nav-active"
+                ? "text-text-primary translate-x-0"
                 : "text-text-secondary/50 translate-x-1 hover:text-text-primary/70"
             }`}
           >
