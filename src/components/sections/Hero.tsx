@@ -66,7 +66,7 @@ export function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex items-end overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden"
     >
       <div
         ref={parallaxRef}
@@ -122,12 +122,12 @@ export function Hero() {
 
       <div
         ref={contentRef}
-        className="relative z-10 w-full px-6 md:px-16 lg:px-24 pb-24 md:pb-32 pt-32"
+        className="relative z-10 w-full px-6 md:px-16 lg:px-24 -translate-y-[4vh] md:-translate-y-[6vh]"
       >
         <div className="max-w-[1400px]">
           <h1
             ref={titleRef}
-            className="font-display text-[clamp(3rem,12vw,10rem)] leading-[0.85] tracking-[-0.03em] text-warm-white font-medium"
+            className="font-display text-[clamp(3rem,11vw,9rem)] leading-[0.88] tracking-[-0.03em] text-text-primary font-medium"
           >
             {name.split("").map((char, i) => (
               <span key={i} className="inline-block overflow-hidden">
@@ -138,7 +138,7 @@ export function Hero() {
             ))}
           </h1>
 
-          <div className="mt-8 md:mt-12 ml-0 md:ml-[15%] lg:ml-[25%] max-w-xl">
+          <div className="mt-6 md:mt-10 ml-0 md:ml-[12%] lg:ml-[18%] max-w-xl">
             <div ref={subtitleRef} className="opacity-0">
               <RoleRotator />
             </div>
