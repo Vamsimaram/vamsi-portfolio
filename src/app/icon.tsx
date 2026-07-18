@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+// Browser-tab favicon — the "VKM" mark on the copper brand chip,
+// matching the top-left nav logo.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,38 +15,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#111110",
+          background: "#c66a3c",
           borderRadius: 7,
+          color: "#141416",
+          fontSize: 13,
+          fontWeight: 700,
+          letterSpacing: -0.5,
+          fontFamily: "sans-serif",
         }}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M2 4.5L5.5 13.5L9 4.5"
-            stroke="#f8f7f4"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 4.5H11.5L14 10.5L16 4.5"
-            stroke="#f8f7f4"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M11 13.5H16"
-            stroke="#f8f7f4"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
+        VKM
       </div>
     ),
     { ...size }

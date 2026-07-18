@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
-import { GrainOverlay } from "@/components/layout/GrainOverlay";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
@@ -8,6 +7,7 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const inter = Inter({
@@ -16,14 +16,21 @@ const inter = Inter({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500"],
+});
+
 export const metadata: Metadata = {
-  title: "Vamsi Maram | Software Engineer · Full Stack · Backend",
+  title: "Vamsi Maram — Engineering, streaming.",
   description:
-    "Software engineer, full stack developer, and backend engineer. Building systems, products, and AI features in production.",
+    "Software engineer building reliable backend services, distributed systems, and full-stack products — high-concurrency microservices at IBM, real-time data systems at Infosys, and a high-performance product platform at PwC.",
   openGraph: {
-    title: "Vamsi Maram | Software Engineer · Full Stack · Backend",
+    title: "Vamsi Maram — Engineering, streaming.",
     description:
-      "From Kafka pipelines to React interfaces to LLM APIs. Software engineer, full stack developer, backend engineer.",
+      "Browse engineering stories the way you browse films. Backend, distributed systems, AI.",
     type: "website",
   },
 };
@@ -32,6 +39,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#0c0c0e",
 };
 
 export default function RootLayout({
@@ -40,12 +48,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
-      <body className="bg-white text-text-primary antialiased">
-        <SmoothScroll>
-          {children}
-          <GrainOverlay />
-        </SmoothScroll>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-bg text-text antialiased">
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

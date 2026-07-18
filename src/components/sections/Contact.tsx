@@ -1,139 +1,103 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MagneticButton } from "@/components/motion/MagneticButton";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { siteConfig } from "@/data/content";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { contact, siteConfig } from "@/data/content";
 
-gsap.registerPlugin(ScrollTrigger);
+/**
+ * Contact — near-empty, huge type, one sentence. The email is the interaction;
+ * external links appear only if a real URL exists (honest by construction).
+ */
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const socials = siteConfig.socials as {
+    github?: string;
+    linkedin?: string;
+    leetcode?: string;
+  };
 
-  useEffect(() => {
-    const headline = headlineRef.current;
-    if (!headline) return;
-
-    const lines = headline.querySelectorAll(".contact-line");
-    gsap.fromTo(
-      lines,
-      { y: "100%", opacity: 0 },
-      {
-        y: "0%",
-        opacity: 1,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: headline,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const subject = encodeURIComponent(
-      name ? `Portfolio message from ${name}` : "Portfolio message"
-    );
-    const body = encodeURIComponent(
-      `${message}\n\nFrom: ${name}\nReply to: ${email}`
-    );
-
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(contact.email).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    });
   };
 
   return (
-    <section
-      id="contact"
-      ref={sectionRef}
-      className="relative py-32 md:py-48 lg:py-64 bg-white min-h-screen flex flex-col justify-center"
-    >
-      <div className="absolute top-0 left-0 right-0 h-px bg-border" />
+    <section id="contact" className="frame scroll-mt-24 py-40">
+      <motion.h2
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.9, ease: EASE }}
+        className="title-hero max-w-[16ch]"
+        style={{ fontSize: "clamp(2.6rem, 8vw, 7rem)" }}
+      >
+        {contact.line}
+      </motion.h2>
 
-      <div className="px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-end">
-          <div>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-text-secondary mb-8">
-              Contact
-            </p>
-            <h2
-              ref={headlineRef}
-              className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-[-0.02em] text-text-primary"
-            >
-              <span className="block overflow-hidden">
-                <span className="contact-line inline-block">Let&apos;s talk.</span>
-              </span>
-            </h2>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
+        className="mt-16 flex flex-wrap items-center gap-4"
+      >
+        <a href={`mailto:${contact.email}`} className="play-btn" data-cursor="Compose">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          {contact.email}
+        </a>
+        <button type="button" onClick={copyEmail} className="ghost-btn" data-cursor="Copy">
+          {copied ? "Copied ✓" : "Copy address"}
+        </button>
+        {socials.linkedin && (
+          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="ghost-btn" data-cursor="LinkedIn">
+            LinkedIn
+          </a>
+        )}
+        {socials.leetcode && (
+          <a href={socials.leetcode} target="_blank" rel="noopener noreferrer" className="ghost-btn" data-cursor="LeetCode">
+            LeetCode
+          </a>
+        )}
+        {socials.github && (
+          <a href={socials.github} target="_blank" rel="noopener noreferrer" className="ghost-btn">
+            GitHub
+          </a>
+        )}
+      </motion.div>
 
-            <p className="mt-6 text-sm text-text-secondary">
-              {siteConfig.email}
-            </p>
+      {/* full contact line */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.25 }}
+        className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[13px]"
+        style={{ color: "var(--text-dim)" }}
+      >
+        <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="link-plain" data-cursor="Call">
+          {siteConfig.phone}
+        </a>
+        <span style={{ color: "var(--text-faint)" }}>·</span>
+        <a href={`mailto:${contact.email}`} className="link-plain">
+          {contact.email}
+        </a>
+        <span style={{ color: "var(--text-faint)" }}>·</span>
+        <a href={siteConfig.portfolio} target="_blank" rel="noopener noreferrer" className="link-plain">
+          vamsimaram.com
+        </a>
+      </motion.div>
 
-            <div className="mt-10">
-              <MagneticButton href={`mailto:${siteConfig.email}`}>
-                Open Email
-              </MagneticButton>
-            </div>
-          </div>
-
-          <form className="space-y-8" onSubmit={handleSubmit}>
-            <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input
-                id="name"
-                placeholder="Your name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="message">Message</Label>
-              <Textarea
-                id="message"
-                placeholder="What's on your mind?"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-            </div>
-            <MagneticButton type="submit" className="w-full sm:w-auto">
-              Send Message
-            </MagneticButton>
-            <p className="text-xs text-text-secondary">
-              Opens your email app with the message pre filled.
-            </p>
-          </form>
-        </div>
-
-        <footer className="mt-32 pt-8 border-t border-border flex flex-col sm:flex-row justify-between gap-4">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-text-secondary/60">
-            Vamsi Maram · {new Date().getFullYear()}
-          </p>
-        </footer>
+      <div className="mt-20 flex items-center justify-between border-t pt-8 font-mono text-xs" style={{ borderColor: "var(--border)", color: "var(--text-faint)" }}>
+        <span>{siteConfig.name}</span>
+        <span>Open to opportunities</span>
       </div>
     </section>
   );
