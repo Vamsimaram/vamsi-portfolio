@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "Vamsi Maram",
   shortName: "V. Maram",
   email: "vamsimaram7007@outlook.com",
-  phone: "+1 (571) 584-7363",
+  phone: "+1 (571) 628-2168",
   portfolio: "https://vamsimaram.com/",
   // Drop a PDF at public/resume.pdf and set this to "/resume.pdf" to light up
   // the Résumé buttons.
