@@ -7,6 +7,7 @@ import { Cursor } from "@/components/layout/Cursor";
 import { TopNav } from "@/components/layout/TopNav";
 import { NavScrim } from "@/components/layout/NavScrim";
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { Terminal } from "@/components/system/Terminal";
 import { Landing } from "@/components/landing/Landing";
 import { Browse } from "@/components/browse/Browse";
 import { Experience } from "@/components/sections/Experience";
@@ -84,6 +85,7 @@ export function StreamingApp() {
       <AmbientBackground />
       <Cursor />
       <CommandPalette />
+      <Terminal />
 
       <AnimatePresence>
         {!entered && <Landing key="landing" onEnter={enter} />}

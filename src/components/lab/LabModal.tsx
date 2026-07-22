@@ -108,6 +108,8 @@ export function LabModal({
               {openId === "ratelimiter" && <RateLimiterDemo accent={accent} />}
               {openId === "backoff" && <BackoffDemo accent={accent} />}
               {openId === "cache" && <CacheDemo accent={accent} />}
+              {openId === "hashing" && <ConsistentHashingDemo accent={accent} />}
+              {openId === "loadbalancer" && <LoadBalancerDemo accent={accent} />}
             </div>
           </motion.div>
         </motion.div>
@@ -119,23 +121,16 @@ export function LabModal({
 
 /* ---------------- demo icon ---------------- */
 function DemoIcon({ id }: { id: string }) {
+  const p = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (id === "backoff")
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" />
-      </svg>
-    );
+    return <svg {...p}><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>;
   if (id === "cache")
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14a8 3 0 0 0 16 0V5" /><path d="M4 12a8 3 0 0 0 16 0" />
-      </svg>
-    );
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><circle cx="12" cy="12" r="4" />
-    </svg>
-  );
+    return <svg {...p}><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14a8 3 0 0 0 16 0V5" /><path d="M4 12a8 3 0 0 0 16 0" /></svg>;
+  if (id === "hashing")
+    return <svg {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="3" r="1.2" fill="currentColor" /><circle cx="20" cy="15" r="1.2" fill="currentColor" /><circle cx="6" cy="19" r="1.2" fill="currentColor" /></svg>;
+  if (id === "loadbalancer")
+    return <svg {...p}><path d="M12 3v18" /><path d="M3 8h18" /><path d="M3 8l-2 5a3 3 0 0 0 6 0z" /><path d="M21 8l-2 5a3 3 0 0 0 6 0z" /></svg>;
+  return <svg {...p}><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><circle cx="12" cy="12" r="4" /></svg>;
 }
 
 /* ================= RATE LIMITER (token bucket) ================= */
@@ -411,6 +406,213 @@ function CacheDemo({ accent }: { accent: string }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ================= CONSISTENT HASHING ================= */
+function hashDeg(s: string) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 3600) / 10; // 0..360
+}
+const PALETTE = ["#c66a3c", "#5f7fa8", "#5c9a7c", "#8a6cc4", "#b8503f", "#4f8a99"];
+const ringPos = (angle: number, r: number, cx = 130, cy = 130) => {
+  const a = ((angle - 90) * Math.PI) / 180;
+  return { x: +(cx + r * Math.cos(a)).toFixed(2), y: +(cy + r * Math.sin(a)).toFixed(2) };
+};
+
+function ConsistentHashingDemo({ accent }: { accent: string }) {
+  const KEYS = ["/u/1", "/cart", "/feed", "/cfg", "/img/9", "/api", "/sess", "/pay", "/log", "/q/3", "/u/7", "/x"];
+  const [nodes, setNodes] = useState(["A", "B", "C"]);
+  const [moved, setMoved] = useState<string[]>([]);
+
+  const sorted = [...nodes].map((n) => ({ n, a: hashDeg("node:" + n) })).sort((x, y) => x.a - y.a);
+  const ownerWith = (list: { n: string; a: number }[], a: number) => {
+    for (const s of list) if (s.a >= a) return s.n;
+    return list[0]?.n;
+  };
+  const owners = Object.fromEntries(KEYS.map((k) => [k, ownerWith(sorted, hashDeg("key:" + k))]));
+  const nodeColor = (n: string) => PALETTE[nodes.indexOf(n) % PALETTE.length];
+
+  const change = (next: string[]) => {
+    const ns = [...next].map((n) => ({ n, a: hashDeg("node:" + n) })).sort((x, y) => x.a - y.a);
+    const m = KEYS.filter((k) => owners[k] !== ownerWith(ns, hashDeg("key:" + k)));
+    setNodes(next);
+    setMoved(m);
+    window.setTimeout(() => setMoved([]), 1700);
+  };
+  const addNode = () => nodes.length < 6 && change([...nodes, String.fromCharCode(65 + nodes.length)]);
+  const removeNode = () => nodes.length > 1 && change(nodes.slice(0, -1));
+
+  return (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+      <svg viewBox="0 0 260 260" width="240" className="mx-auto shrink-0">
+        <circle cx={130} cy={130} r={100} fill="none" stroke="var(--border-hi)" strokeWidth="1.5" />
+        {/* keys */}
+        {KEYS.map((k) => {
+          const p = ringPos(hashDeg("key:" + k), 100);
+          const isMoved = moved.includes(k);
+          return (
+            <g key={k}>
+              {isMoved && <circle cx={p.x} cy={p.y} r={7} fill="none" stroke={accent} strokeWidth="1.5" opacity="0.9" />}
+              <circle cx={p.x} cy={p.y} r={3.5} fill={nodeColor(owners[k])} />
+            </g>
+          );
+        })}
+        {/* nodes */}
+        {nodes.map((n) => {
+          const p = ringPos(hashDeg("node:" + n), 100);
+          const lp = ringPos(hashDeg("node:" + n), 118);
+          return (
+            <g key={n}>
+              <circle cx={p.x} cy={p.y} r={7} fill={nodeColor(n)} stroke="#0a0a0c" strokeWidth="2" />
+              <text x={lp.x} y={lp.y} textAnchor="middle" dominantBaseline="central" fontSize="12" fontWeight="700" fill={nodeColor(n)} fontFamily="var(--font-jetbrains-mono), monospace">
+                {n}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <div className="flex flex-col gap-4">
+        <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-dim)" }}>
+          Each key is owned by the next node clockwise on the ring. Add or remove a
+          node and only the keys between it and its neighbour move — not the whole map.
+        </p>
+        <div className="flex flex-wrap gap-2.5">
+          <button type="button" onClick={addNode} className="rec-btn-primary" data-cursor="Add node">
+            + Add node
+          </button>
+          <button type="button" onClick={removeNode} className="rec-btn-ghost" data-cursor="Remove">
+            − Remove node
+          </button>
+        </div>
+        <div className="flex items-center gap-4 font-mono text-[11px]" style={{ color: "var(--text-faint)" }}>
+          <span>{nodes.length} nodes · {KEYS.length} keys</span>
+          {moved.length > 0 && <span style={{ color: accent }}>{moved.length} keys moved</span>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= LOAD BALANCER ================= */
+function LoadBalancerDemo({ accent }: { accent: string }) {
+  const N = 4;
+  const make = () => Array.from({ length: N }, (_, i) => ({ id: `srv-${i + 1}`, active: 0, total: 0 }));
+  const [servers, setServers] = useState(make);
+  const [strategy, setStrategy] = useState<"rr" | "lc">("rr");
+  const [pick, setPick] = useState<number | null>(null);
+  const serversRef = useRef(servers);
+  const rr = useRef(0);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    serversRef.current = servers;
+  }, [servers]);
+  useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
+
+  const send = () => {
+    const cur = serversRef.current;
+    let idx: number;
+    if (strategy === "rr") {
+      idx = rr.current % cur.length;
+      rr.current += 1;
+    } else {
+      idx = cur.reduce((best, s, i) => (s.active < cur[best].active ? i : best), 0);
+    }
+    setPick(idx);
+    setServers((prev) => prev.map((s, i) => (i === idx ? { ...s, active: s.active + 1, total: s.total + 1 } : s)));
+    const dur = 900 + Math.floor(Math.random() * 1700);
+    timers.current.push(
+      window.setTimeout(() => {
+        setServers((prev) => prev.map((s, i) => (i === idx ? { ...s, active: Math.max(0, s.active - 1) } : s)));
+      }, dur)
+    );
+  };
+  const burst = () => {
+    for (let i = 0; i < 8; i++) timers.current.push(window.setTimeout(send, i * 110));
+  };
+  const reset = () => {
+    timers.current.forEach((t) => clearTimeout(t));
+    timers.current = [];
+    rr.current = 0;
+    setServers(make());
+    setPick(null);
+  };
+
+  const maxActive = Math.max(4, ...servers.map((s) => s.active));
+
+  return (
+    <div className="flex flex-col gap-5">
+      {/* strategy toggle */}
+      <div className="flex items-center gap-1 rounded-full p-1" style={{ background: "rgba(243,238,228,0.05)", width: "fit-content" }}>
+        {(["rr", "lc"] as const).map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setStrategy(s)}
+            className="rounded-full px-3 py-1 text-[12px] font-medium transition-colors"
+            style={{
+              background: strategy === s ? accent : "transparent",
+              color: strategy === s ? "#141416" : "var(--text-dim)",
+            }}
+          >
+            {s === "rr" ? "Round-robin" : "Least-connections"}
+          </button>
+        ))}
+      </div>
+
+      {/* servers */}
+      <div className="flex items-end justify-between gap-3" style={{ height: 150 }}>
+        {servers.map((s, i) => (
+          <div key={s.id} className="flex flex-1 flex-col items-center justify-end gap-2">
+            <span className="font-mono text-[12px]" style={{ color: s.active > 0 ? accent : "var(--text-faint)" }}>
+              {s.active}
+            </span>
+            <div className="flex w-full items-end justify-center" style={{ height: 96 }}>
+              <div
+                className="w-8 rounded-t-md transition-all duration-300"
+                style={{
+                  height: `${(s.active / maxActive) * 96}px`,
+                  minHeight: 4,
+                  background: accent,
+                  opacity: pick === i ? 1 : 0.55,
+                  boxShadow: pick === i ? `0 0 0 2px ${accent}55` : "none",
+                }}
+              />
+            </div>
+            <span className="font-mono text-[10px]" style={{ color: "var(--text-faint)" }}>
+              {s.id}
+            </span>
+            <span className="font-mono text-[10px]" style={{ color: "var(--text-dim)" }}>
+              {s.total} total
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* controls */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <button type="button" onClick={send} className="rec-btn-primary" data-cursor="Send">
+          Send request
+        </button>
+        <button type="button" onClick={burst} className="rec-btn-ghost" data-cursor="Burst">
+          Burst ×8
+        </button>
+        <button type="button" onClick={reset} className="rec-btn-ghost" data-cursor="Reset">
+          Reset
+        </button>
+      </div>
+      <p className="text-[12px] leading-snug" style={{ color: "var(--text-dim)" }}>
+        Round-robin spreads requests evenly in order; least-connections sends the
+        next request to whichever server is least busy right now. Requests finish
+        after a random delay and free their connection.
+      </p>
     </div>
   );
 }

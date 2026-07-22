@@ -138,6 +138,21 @@ export function TopNav({
             </button>
           )}
 
+          {!recruiter && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("terminal:toggle"))}
+              className="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-[12px] transition-colors sm:flex"
+              style={{ color: "var(--text-dim)" }}
+              data-cursor="Terminal"
+              aria-label="Open terminal (backtick key)"
+              title="Terminal — press ` "
+            >
+              <span style={{ color: "var(--copper)" }}>❯</span>
+              <span className="hidden md:inline">_</span>
+            </button>
+          )}
+
           {/* Recruiter Mode toggle */}
           <button
             type="button"

@@ -44,6 +44,16 @@ const ICONS: Record<string, React.ReactNode> = {
       <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
     </svg>
   ),
+  ring: (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" /><circle cx="12" cy="3" r="1.4" fill="currentColor" /><circle cx="20" cy="15" r="1.4" fill="currentColor" /><circle cx="6" cy="19" r="1.4" fill="currentColor" />
+    </svg>
+  ),
+  balance: (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v18" /><path d="M3 8h18" /><path d="M3 8l-2 5a3 3 0 0 0 6 0z" /><path d="M21 8l-2 5a3 3 0 0 0 6 0z" />
+    </svg>
+  ),
 };
 
 const openStory = (id: string) =>

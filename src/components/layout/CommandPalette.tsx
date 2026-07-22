@@ -160,6 +160,17 @@ export function CommandPalette() {
         scrollTo("about");
       },
     });
+    list.push({
+      id: "open-terminal",
+      label: "Open terminal",
+      hint: "press `",
+      group: "Navigate",
+      keywords: "cli shell console command line",
+      run: () => {
+        close();
+        window.dispatchEvent(new Event("terminal:toggle"));
+      },
+    });
     return list;
   }, []);
 
