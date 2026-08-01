@@ -193,7 +193,7 @@ export function ProjectCaseStudy({
           </Section>
 
           {/* TECH STACK */}
-          <Section label="04 — Stack" title="What it's built from">
+          <Section label="04 — Building blocks" title="How it holds together">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {story.stack.map((s) => (
                 <div

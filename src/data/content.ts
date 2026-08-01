@@ -223,7 +223,7 @@ export const stories = [
     title: "Payment Settlement Engine",
     subtitle: "Money that can't be charged twice",
     role: "Backend Engineer",
-    duration: "Java · Spring · Kafka",
+    duration: "Idempotency · Data Consistency · Fault Tolerance",
     domains: ["backend", "distributed"] as DomainId[],
     accent: "#c66a3c", // copper
     cover: "ledger",
@@ -231,9 +231,9 @@ export const stories = [
     hero: true,
     featured: true,
     // Progressive hover reveal (problem → solution → impact)
-    problemLine: "A network blip can double-charge a customer — or lose the payment entirely.",
-    solutionLine: "An idempotent request path over a small orchestration state machine.",
-    impactLine: "Any single leg can fail and retry without breaking ledger consistency.",
+    problemLine: "A network failure at the wrong moment can double-charge a customer — or lose a payment silently.",
+    solutionLine: "Engineered an idempotent transaction path over an explicit orchestration state machine, so any step can retry without re-applying an effect.",
+    impactLine: "Any leg can fail and recover without ever breaking ledger consistency or charging twice.",
     // Case study
     logline:
       "A settlement layer built so that failure is expected, not exceptional — every step can retry without the customer ever paying twice.",
@@ -250,10 +250,10 @@ export const stories = [
     architecture: {
       nodes: [
         { id: "client", label: "Client", tech: "HTTPS", row: 0, purpose: "Initiates a payment request with an idempotency key.", why: "The key is the contract: the same key always maps to the same result." },
-        { id: "gateway", label: "API Gateway", tech: "Spring", row: 0, purpose: "Validates, authenticates, and de-duplicates by idempotency key.", why: "Duplicates are rejected here before they ever reach money-moving code." },
+        { id: "gateway", label: "API Gateway", tech: "Service", row: 0, purpose: "Validates, authenticates, and de-duplicates by idempotency key.", why: "Duplicates are rejected here before they ever reach money-moving code." },
         { id: "orchestrator", label: "Orchestrator", tech: "State machine", row: 0, purpose: "Drives the payment through its steps as an explicit state machine.", why: "Explicit states mean an interrupted payment can always be resumed from where it stopped." },
-        { id: "ledger", label: "Ledger", tech: "PostgreSQL", row: 1, purpose: "Records every state transition as an append-only fact.", why: "The ledger is the source of truth; nothing is 'done' until it's written here." },
-        { id: "queue", label: "Event Log", tech: "Kafka", row: 1, purpose: "Publishes settlement events for downstream consumers.", why: "Decouples settlement from everything that reacts to it." },
+        { id: "ledger", label: "Ledger", tech: "Durable store", row: 1, purpose: "Records every state transition as an append-only fact.", why: "The ledger is the source of truth; nothing is 'done' until it's written here." },
+        { id: "queue", label: "Event Log", tech: "Event stream", row: 1, purpose: "Publishes settlement events for downstream consumers.", why: "Decouples settlement from everything that reacts to it." },
         { id: "settlement", label: "Settlement", tech: "Worker", row: 0, purpose: "Finalizes the transfer and marks the payment complete.", why: "Runs only after the ledger confirms the transaction is safe to settle." },
       ],
       edges: [
@@ -272,9 +272,10 @@ export const stories = [
       { title: "The ledger is the truth", body: "Nothing is considered done until it's an append-only fact in the ledger. Downstream systems read the ledger, not the in-memory state, so a crash between steps never leaves the world in a lie." },
     ],
     stack: [
-      { name: "Java + Spring", role: "Core services and the orchestration state machine." },
-      { name: "Kafka", role: "Settlement events published for downstream consumers." },
-      { name: "PostgreSQL", role: "The append-only ledger — the single source of truth." },
+      { name: "Idempotent request path", role: "Every write carries a key, so a retry can never double-apply." },
+      { name: "Orchestration state machine", role: "Explicit states make an interrupted payment resumable, not lost." },
+      { name: "Append-only ledger", role: "A single source of truth — nothing is done until it's committed here." },
+      { name: "Event-driven settlement", role: "Downstream consumers react to settlement without coupling to it." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
@@ -284,16 +285,16 @@ export const stories = [
     title: "Rate Limiting Service",
     subtitle: "One gate in front of everything",
     role: "Backend Engineer",
-    duration: "Redis · Java · Docker",
+    duration: "Low Latency · Traffic Shaping · Distributed Coordination",
     domains: ["backend", "data"] as DomainId[],
     accent: "#b8503f", // clay red
     cover: "network",
     kind: "shipped",
     hero: false,
     featured: true,
-    problemLine: "Abusive traffic reaches services that matter — unless something stops it at the edge.",
-    solutionLine: "A shared Redis sliding-window limiter with policy in one place.",
-    impactLine: "Bad traffic is turned away at the perimeter before it costs a real service anything.",
+    problemLine: "A handful of abusive callers can saturate a service and degrade it for everyone behind it.",
+    solutionLine: "Designed an edge sliding-window rate limiter to absorb burst traffic and protect downstream services from degradation.",
+    impactLine: "Abusive traffic is turned away at the perimeter before it ever costs a real service capacity.",
     logline:
       "A single, shared gate that decides who gets through — so every service behind it can assume the traffic it sees is traffic worth serving.",
     problem: {
@@ -310,8 +311,8 @@ export const stories = [
       nodes: [
         { id: "client", label: "Callers", tech: "HTTP", row: 0, purpose: "Traffic of every kind — legitimate and abusive.", why: "The system can't trust any caller by default." },
         { id: "edge", label: "Edge", tech: "Gateway", row: 0, purpose: "Every request passes through one perimeter.", why: "A single choke point is the only way to enforce a shared limit." },
-        { id: "limiter", label: "Limiter", tech: "Java", row: 0, purpose: "Asks Redis whether this caller is within their window.", why: "The allow/deny decision lives in exactly one place." },
-        { id: "redis", label: "Redis", tech: "Sliding window", row: 1, purpose: "Holds per-caller counters in a sliding time window.", why: "Shared, fast, and atomic — the same verdict for every instance." },
+        { id: "limiter", label: "Limiter", tech: "Service", row: 0, purpose: "Asks the shared store whether this caller is within their window.", why: "The allow/deny decision lives in exactly one place." },
+        { id: "redis", label: "Counter store", tech: "Sliding window", row: 1, purpose: "Holds per-caller counters in a sliding time window.", why: "Shared, fast, and atomic — the same verdict for every instance." },
         { id: "policy", label: "Policy", tech: "Config", row: 1, purpose: "Defines limits per caller class in one place.", why: "Changing a limit is a config change, not a redeploy of every service." },
         { id: "service", label: "Service", tech: "Downstream", row: 0, purpose: "Only sees traffic that already passed the gate.", why: "It can spend its capacity on requests worth serving." },
       ],
@@ -327,12 +328,12 @@ export const stories = [
     chapters: [
       { title: "Why a sliding window", body: "Fixed windows let a caller burst at the boundary — all their budget at 11:59:59, all of it again at 12:00:00. A sliding window smooths that out by always looking at the trailing interval, so the limit means what it says." },
       { title: "One place for policy", body: "Limits live in configuration, keyed by caller class. Tightening a noisy client is a config change that takes effect everywhere at once — no service redeploys, no drift between instances." },
-      { title: "Fast enough for the hot path", body: "The check is a single atomic Redis operation. It has to be — it runs on every request, so it can't be the thing that slows requests down." },
+      { title: "Fast enough for the hot path", body: "The check is a single atomic operation against a shared in-memory store. It has to be — it runs on every request, so it can't be the thing that slows requests down." },
     ],
     stack: [
-      { name: "Redis", role: "Shared sliding-window counters, atomic and fast." },
-      { name: "Java", role: "The limiter service and the allow/deny decision." },
-      { name: "Docker", role: "Packaged to sit uniformly in front of many services." },
+      { name: "Edge enforcement point", role: "One perimeter every request passes through, so the limit is real." },
+      { name: "Sliding-window counters", role: "Shared, atomic counters that give every instance the same verdict." },
+      { name: "Centralized policy", role: "Limits live in one place; tightening a caller is a config change, not a redeploy." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
@@ -342,16 +343,16 @@ export const stories = [
     title: "Job Scheduler",
     subtitle: "Background work that actually finishes",
     role: "Backend Engineer",
-    duration: "Java · PostgreSQL · Redis",
+    duration: "Fault Tolerance · Exactly-Once · Durable State",
     domains: ["distributed", "data"] as DomainId[],
     accent: "#5c9a7c", // emerald
     cover: "queue",
     kind: "shipped",
     hero: false,
     featured: false,
-    problemLine: "A worker dies mid-task — and something important is quietly lost.",
-    solutionLine: "A distributed scheduler with retry backoff and dead-letter handling.",
-    impactLine: "The ugly case everyone forgets — a crash mid-job — is the case it's built for.",
+    problemLine: "When a worker dies mid-task, naive queues drop the job silently — nobody notices until a customer does.",
+    solutionLine: "Built a distributed scheduler with leased execution, retry backoff, and dead-letter capture for work that can't complete.",
+    impactLine: "A mid-job crash becomes a recoverable delay, never silent data loss.",
     logline:
       "A scheduler designed around the night a worker dies mid-task, because that's the case that actually loses data if nobody planned for it.",
     problem: {
@@ -366,10 +367,10 @@ export const stories = [
     },
     architecture: {
       nodes: [
-        { id: "scheduler", label: "Scheduler", tech: "Java", row: 0, purpose: "Decides what runs and when, with backoff on failure.", why: "Backoff stops a failing job from hammering the system in a tight loop." },
-        { id: "queue", label: "Queue", tech: "PostgreSQL", row: 0, purpose: "Durable record of every job and its current state.", why: "Durability is the whole point — a queue in memory dies with the process." },
+        { id: "scheduler", label: "Scheduler", tech: "Service", row: 0, purpose: "Decides what runs and when, with backoff on failure.", why: "Backoff stops a failing job from hammering the system in a tight loop." },
+        { id: "queue", label: "Queue", tech: "Durable store", row: 0, purpose: "Durable record of every job and its current state.", why: "Durability is the whole point — a queue in memory dies with the process." },
         { id: "workers", label: "Workers", tech: "Pool", row: 0, purpose: "Lease a job, do the work, and confirm completion.", why: "A lease means a dead worker's job returns to the queue instead of vanishing." },
-        { id: "redis", label: "Locks", tech: "Redis", row: 1, purpose: "Coordinates leases so two workers never take the same job.", why: "Exactly-once handling starts with never handing a job to two workers." },
+        { id: "redis", label: "Locks", tech: "Lease store", row: 1, purpose: "Coordinates leases so two workers never take the same job.", why: "Exactly-once handling starts with never handing a job to two workers." },
         { id: "dlq", label: "Dead-Letter", tech: "Table", row: 1, purpose: "Holds jobs that failed too many times, for a human to see.", why: "Visible failure beats silent loss every single time." },
       ],
       edges: [
@@ -387,9 +388,10 @@ export const stories = [
       { title: "Dead-letter over silence", body: "After enough failures, a job moves to a dead-letter table where a human can see it. The system's promise isn't 'nothing fails' — it's 'nothing fails invisibly.'" },
     ],
     stack: [
-      { name: "Java", role: "Scheduler logic, backoff, and the worker pool." },
-      { name: "PostgreSQL", role: "The durable job queue and dead-letter table." },
-      { name: "Redis", role: "Lease coordination so no job runs twice at once." },
+      { name: "Durable job store", role: "Every job and its state survive a process restart." },
+      { name: "Leased execution", role: "A dead worker's lease expires and its job returns to the queue." },
+      { name: "Retry with backoff", role: "Failing jobs retry with growing delay instead of hot-looping." },
+      { name: "Dead-letter capture", role: "Work that can't complete is parked visibly, never dropped." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
@@ -399,16 +401,16 @@ export const stories = [
     title: "LLM Gateway Service",
     subtitle: "AI treated like any other dependency",
     role: "Backend Engineer",
-    duration: "Python · Redis · OpenAI",
+    duration: "Resilience · Low Latency · Graceful Degradation",
     domains: ["ai", "backend"] as DomainId[],
     accent: "#8a6cc4", // muted violet
     cover: "neural",
     kind: "shipped",
     hero: false,
     featured: true,
-    problemLine: "The model has a bad day — and the whole product feels it.",
-    solutionLine: "A gateway with streaming, token budgeting, caching, and fallbacks.",
-    impactLine: "The rest of the product never has to know the AI is struggling.",
+    problemLine: "When a model provider slows or rate-limits, a naive integration drags the whole product down with it.",
+    solutionLine: "Fronted model calls with a gateway that budgets, caches, streams, and fails over behind one stable interface.",
+    impactLine: "The product keeps answering within budget even when the model is having its worst day.",
     logline:
       "A backend that sits in front of model calls and treats them like what they are — a dependency that's sometimes slow, sometimes down, and never allowed to take the product with it.",
     problem: {
@@ -424,9 +426,9 @@ export const stories = [
     architecture: {
       nodes: [
         { id: "client", label: "Product", tech: "App", row: 0, purpose: "Asks for a completion without knowing which model answers.", why: "Product code shouldn't carry provider-specific reliability logic." },
-        { id: "gateway", label: "Gateway", tech: "Python", row: 0, purpose: "Owns every model call and its budget.", why: "One owner means one place to enforce cost and latency rules." },
+        { id: "gateway", label: "Gateway", tech: "Service", row: 0, purpose: "Owns every model call and its budget.", why: "One owner means one place to enforce cost and latency rules." },
         { id: "router", label: "Router", tech: "Policy", row: 0, purpose: "Chooses a provider and a fallback for each request.", why: "When the primary struggles, the fallback keeps answers flowing." },
-        { id: "cache", label: "Cache", tech: "Redis", row: 1, purpose: "Serves repeat prompts without paying for them twice.", why: "The cheapest model call is the one you don't make." },
+        { id: "cache", label: "Cache", tech: "Cache store", row: 1, purpose: "Serves repeat prompts without paying for them twice.", why: "The cheapest model call is the one you don't make." },
         { id: "stream", label: "Stream", tech: "SSE", row: 0, purpose: "Streams tokens to the client as they arrive.", why: "A long answer feels fast when it starts immediately." },
       ],
       edges: [
@@ -442,13 +444,14 @@ export const stories = [
     chapters: [
       { title: "Stream first", body: "Long completions stream token by token, so the client sees words immediately instead of waiting for the whole answer. The same total time feels dramatically faster when it starts right away." },
       { title: "Budget every call", body: "Each request has a token budget. The gateway enforces it, so a runaway prompt can't quietly turn into a runaway bill — cost becomes a property the system controls, not a surprise." },
-      { title: "Cache the deterministic", body: "Prompts that repeat get served from Redis. The cheapest, fastest, most reliable model call is the one you never have to make." },
+      { title: "Cache the deterministic", body: "Prompts that repeat get served from a cache. The cheapest, fastest, most reliable model call is the one you never have to make." },
       { title: "Fall back gracefully", body: "When a provider rate-limits or slows down, the router shifts to a fallback. The product keeps answering; it never learns that the primary was having a bad day." },
     ],
     stack: [
-      { name: "Python", role: "The gateway service, routing, and budgeting." },
-      { name: "Redis", role: "Caching repeat prompts and their completions." },
-      { name: "OpenAI API", role: "The primary model provider, behind a fallback." },
+      { name: "Provider abstraction", role: "One interface in front of model calls; the product never binds to a vendor." },
+      { name: "Token budgeting", role: "Per-request cost ceilings so a runaway prompt can't become a runaway bill." },
+      { name: "Response caching", role: "Repeat prompts served instantly — the cheapest call is the one you skip." },
+      { name: "Streaming + fallback", role: "Tokens stream as they arrive; a struggling provider fails over silently." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
@@ -464,16 +467,16 @@ export const stories = [
     title: "Distributed Notification Platform",
     subtitle: "One event, many channels, exactly once",
     role: "System design",
-    duration: "Kafka · Redis · Workers",
+    duration: "Event-Driven · Fan-Out · Idempotency",
     domains: ["distributed", "backend"] as DomainId[],
     accent: "#4f8a99",
     cover: "fanout",
     kind: "concept",
     hero: false,
     featured: false,
-    problemLine: "One event has to reach email, push, and SMS — without double-sending.",
-    solutionLine: "Fan-out workers per channel with a dedupe key and per-user preferences.",
-    impactLine: "A retry re-delivers safely; a channel outage never blocks the others.",
+    problemLine: "One domain event must reach many channels exactly once, even as individual channels fail independently.",
+    solutionLine: "Designed event-driven fan-out delivery with per-user deduplication, fully decoupled from the producing service.",
+    impactLine: "A retry re-delivers safely, and a single channel outage never blocks the rest.",
     logline:
       "A design for turning a single domain event into many channel deliveries — fanned out, de-duplicated, and independent, so one slow channel never holds up the rest.",
     problem: {
@@ -488,9 +491,9 @@ export const stories = [
     },
     architecture: {
       nodes: [
-        { id: "event", label: "Event", tech: "Kafka", row: 0, purpose: "A domain event is published once.", why: "The producer's job ends at 'it happened' — not 'it was delivered'." },
+        { id: "event", label: "Event", tech: "Event log", row: 0, purpose: "A domain event is published once.", why: "The producer's job ends at 'it happened' — not 'it was delivered'." },
         { id: "router", label: "Router", tech: "Consumer", row: 0, purpose: "Reads the event and looks up user channel preferences.", why: "Preferences decide which channels even apply for this user." },
-        { id: "dedupe", label: "Dedupe", tech: "Redis", row: 1, purpose: "Drops repeats using an event-plus-user key.", why: "At-least-once transport becomes effectively once to the user." },
+        { id: "dedupe", label: "Dedupe", tech: "Shared store", row: 1, purpose: "Drops repeats using an event-plus-user key.", why: "At-least-once transport becomes effectively once to the user." },
         { id: "email", label: "Email", tech: "Worker", row: 0, purpose: "Delivers via the email provider.", why: "Isolated so its latency can't stall push or SMS." },
         { id: "push", label: "Push", tech: "Worker", row: 1, purpose: "Delivers device push notifications.", why: "Own retry/backoff independent of other channels." },
       ],
@@ -506,13 +509,13 @@ export const stories = [
     },
     chapters: [
       { title: "Fan-out, not inline", body: "The producing service publishes one event and moves on. A router consumer decides which channels apply and hands work to per-channel workers. No product code ever waits on a delivery provider." },
-      { title: "Dedupe on event + user", body: "Each delivery checks a Redis key built from the event id and user id. At-least-once transport plus a dedupe check gives the user effectively exactly-once — even when a worker retries." },
+      { title: "Dedupe on event + user", body: "Each delivery checks a dedupe key built from the event id and user id, held in a shared store. At-least-once transport plus a dedupe check gives the user effectively exactly-once — even when a worker retries." },
       { title: "Channels fail alone", body: "Email, push, and SMS are separate workers with their own backoff. An outage in one drains into its own retry queue while the others keep delivering." },
     ],
     stack: [
-      { name: "Kafka", role: "Carries the single domain event to the router." },
-      { name: "Redis", role: "Per-user-per-event dedupe keys." },
-      { name: "Workers", role: "One isolated delivery worker per channel." },
+      { name: "Event-driven fan-out", role: "One published event, delivered independently to each channel." },
+      { name: "Per-user dedupe", role: "At-least-once transport becomes effectively once to the user." },
+      { name: "Isolated channel workers", role: "One channel's outage drains into its own retry queue, alone." },
     ],
     state: "Concept · system design",
     links: { source: "", demo: "" },
@@ -522,7 +525,7 @@ export const stories = [
     title: "RAG Knowledge Search",
     subtitle: "Answers grounded in your own documents",
     role: "System design",
-    duration: "Embeddings · Vector DB · LLM",
+    duration: "Semantic Retrieval · Grounding · Relevance",
     domains: ["ai", "data"] as DomainId[],
     accent: "#6d78c4",
     cover: "vector",
@@ -578,7 +581,7 @@ export const stories = [
     title: "Feature Flag Service",
     subtitle: "Ship dark, roll out slow, kill fast",
     role: "System design",
-    duration: "Rules · Redis · SDK",
+    duration: "Feature Gating · Low Latency · Live Config",
     domains: ["backend"] as DomainId[],
     accent: "#c69a3c",
     cover: "toggle",
@@ -604,7 +607,7 @@ export const stories = [
       nodes: [
         { id: "admin", label: "Console", tech: "UI", row: 0, purpose: "Where flags and targeting rules are defined.", why: "Non-engineers can flip a flag without touching code." },
         { id: "rules", label: "Rules", tech: "Engine", row: 0, purpose: "Evaluates who a flag is on for.", why: "Percentage and cohort targeting live in one consistent place." },
-        { id: "cache", label: "Edge cache", tech: "Redis", row: 1, purpose: "Holds current flag state near the app.", why: "A flag check must be local and instant, not a network round-trip." },
+        { id: "cache", label: "Edge cache", tech: "In-memory store", row: 1, purpose: "Holds current flag state near the app.", why: "A flag check must be local and instant, not a network round-trip." },
         { id: "sdk", label: "SDK", tech: "Client", row: 0, purpose: "Evaluates flags in-process against cached rules.", why: "In-process checks keep the hot path free of per-request lookups." },
         { id: "stream", label: "Live push", tech: "Stream", row: 1, purpose: "Streams rule changes to every SDK.", why: "A kill switch has to take effect in seconds, everywhere." },
       ],
@@ -624,8 +627,8 @@ export const stories = [
     ],
     stack: [
       { name: "Rules engine", role: "Percentage and cohort targeting in one place." },
-      { name: "Redis", role: "Edge cache of current flag state." },
-      { name: "SDK + stream", role: "In-process evaluation with live updates." },
+      { name: "Edge cache", role: "Current flag state held near the app, checked in-process." },
+      { name: "In-process evaluation", role: "Flags resolve as a local lookup, kept fresh by a live stream." },
     ],
     state: "Concept · system design",
     links: { source: "", demo: "" },
@@ -635,7 +638,7 @@ export const stories = [
     title: "Real-time Analytics Pipeline",
     subtitle: "From raw events to live dashboards",
     role: "System design",
-    duration: "Kafka · Stream · OLAP",
+    duration: "Event-Driven · Stream Processing · Real-Time",
     domains: ["distributed", "data"] as DomainId[],
     accent: "#4f9a86",
     cover: "stream",
@@ -659,9 +662,9 @@ export const stories = [
     },
     architecture: {
       nodes: [
-        { id: "ingest", label: "Ingest", tech: "Kafka", row: 0, purpose: "Accepts the raw event firehose.", why: "A durable log absorbs bursts and decouples producers from processing." },
+        { id: "ingest", label: "Ingest", tech: "Event log", row: 0, purpose: "Accepts the raw event firehose.", why: "A durable log absorbs bursts and decouples producers from processing." },
         { id: "stream", label: "Stream", tech: "Processor", row: 0, purpose: "Aggregates events into windowed metrics.", why: "Computing in motion means the answer is ready before it's asked for." },
-        { id: "store", label: "Rollups", tech: "OLAP", row: 1, purpose: "Stores compact pre-aggregated metrics.", why: "Dashboards read small rollups, not the full event history." },
+        { id: "store", label: "Rollups", tech: "Columnar store", row: 1, purpose: "Stores compact pre-aggregated metrics.", why: "Dashboards read small rollups, not the full event history." },
         { id: "api", label: "Query API", tech: "Service", row: 0, purpose: "Serves metrics to dashboards.", why: "A thin read layer keeps dashboards fast and consistent." },
         { id: "dash", label: "Dashboard", tech: "Client", row: 0, purpose: "Displays live metrics.", why: "It reads rollups, so it stays fast as raw volume grows." },
       ],
@@ -679,9 +682,9 @@ export const stories = [
       { title: "Absorb the bursts", body: "A durable log at ingest soaks up traffic spikes and lets the processing layer catch up at its own pace, so a surge never drops events or stalls the dashboards." },
     ],
     stack: [
-      { name: "Kafka", role: "Durable ingest of the raw event stream." },
+      { name: "Durable ingest log", role: "Absorbs the raw event firehose and decouples producers." },
       { name: "Stream processor", role: "Windowed aggregation in motion." },
-      { name: "OLAP store", role: "Compact rollups for fast dashboard reads." },
+      { name: "Pre-aggregated store", role: "Compact rollups for fast dashboard reads." },
     ],
     state: "Concept · system design",
     links: { source: "", demo: "" },
@@ -718,7 +721,7 @@ export const stories = [
         { id: "client", label: "Client", tech: "HTTP", row: 0, purpose: "Every external request enters here.", why: "A single entry point is what makes shared policy possible." },
         { id: "gateway", label: "Gateway", tech: "Edge", row: 0, purpose: "Owns auth, limits, and routing.", why: "Cross-cutting concerns live once, consistently, at the edge." },
         { id: "auth", label: "Auth", tech: "Service", row: 1, purpose: "Verifies identity and scopes.", why: "One trusted verdict on identity for every downstream service." },
-        { id: "limit", label: "Rate limit", tech: "Redis", row: 1, purpose: "Enforces per-caller quotas.", why: "Abuse is stopped at the door, before it reaches a real service." },
+        { id: "limit", label: "Rate limit", tech: "Shared store", row: 1, purpose: "Enforces per-caller quotas.", why: "Abuse is stopped at the door, before it reaches a real service." },
         { id: "services", label: "Services", tech: "Fleet", row: 0, purpose: "Handle their own domain logic only.", why: "Freed from re-implementing the shared machinery." },
       ],
       edges: [
@@ -737,7 +740,7 @@ export const stories = [
     stack: [
       { name: "Gateway", role: "Routing plus cross-cutting policy at the edge." },
       { name: "Auth service", role: "One identity verdict for the whole fleet." },
-      { name: "Redis", role: "Shared per-caller rate limiting." },
+      { name: "Shared rate-limit store", role: "Per-caller quotas enforced consistently across instances." },
     ],
     state: "Concept · system design",
     links: { source: "", demo: "" },
@@ -817,27 +820,27 @@ export const seasons = [
     role: "Software Engineer",
     period: "May 2025 — Present",
     accent: "#5f7fa8",
-    logline: "Making a product platform feel instant — and ship faster.",
+    logline: "Engineering a product platform to be fast, measurable, and quick to evolve.",
     summary:
-      "Own the architecture of a high-performance product platform and the experience layer users actually feel. The work splits across two fronts: driving down perceived latency so the interface responds instantly, and building the internal leverage — a modular design foundation, controlled experimentation, and automated delivery — that lets the product evolve quickly without regressing.",
+      "Own the architecture and performance of a high-traffic product platform. The work splits across two fronts: driving latency down so the platform stays responsive under real load, and building the internal leverage — a modular platform foundation, an experimentation capability, and automated delivery — that lets the product evolve quickly without regressing.",
     focus: [
       {
         problem:
-          "The product's interface carried too much weight on load, and every new capability slowed the development lifecycle as complexity compounded.",
+          "Too much work sat on the critical path, and every new capability slowed the delivery lifecycle as complexity compounded.",
         solution:
-          "Re-architected the experience layer around a modular, composable component foundation that cut time-to-interactive and shortened the feedback loop for every change that followed.",
+          "Re-architected the platform around a modular, composable foundation that cut latency and shortened the feedback loop for every change that followed.",
       },
       {
         problem:
-          "Product decisions were being made without a dependable way to measure their effect on how new users onboard.",
+          "Changes were shipping without a dependable way to measure their real-world effect on users.",
         solution:
-          "Designed a controlled experimentation capability so features are validated against real onboarding behavior before they ship, reducing drop-off.",
+          "Built an experimentation capability so changes are validated against real usage before they ship — reducing drop-off and turning releases into measured bets, not guesses.",
       },
     ],
     achievements: [
-      "Architected a high-performance product platform, driving down perceived latency so the interface responds instantly under real use.",
-      "Established a modular design foundation that accelerated the product development lifecycle and shortened feedback loops.",
-      "Built controlled experimentation and automated delivery so features ship validated and regressions are caught before release.",
+      "Architected a high-traffic product platform, driving latency down so it stays responsive under real load.",
+      "Established a modular platform foundation that accelerated the delivery lifecycle and shortened feedback loops.",
+      "Built experimentation and automated delivery so changes ship measured, with regressions caught before release.",
     ],
   },
   {
@@ -865,9 +868,9 @@ export const seasons = [
       },
     ],
     achievements: [
-      "Designed and optimized high-concurrency microservices, holding system-level transactional consistency as load scaled.",
+      "Designed and optimized high-concurrency microservices, holding transactional consistency as load scaled.",
       "Guaranteed correctness under concurrency through idempotent handling that prevents duplicate operations across services.",
-      "Streamlined incident response with distributed tracing and database-efficiency work, reducing mean-time-to-repair.",
+      "Cut mean-time-to-repair by instrumenting end-to-end distributed tracing and streamlining data access under load.",
     ],
   },
   {
