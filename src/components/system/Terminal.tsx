@@ -249,14 +249,14 @@ function buildCommands(clear: () => void, close: () => void): Record<string, (ar
         "available commands",
         "",
         "  about          who I am, in one line",
-        "  experience     roles at PwC · IBM · Infosys",
+        "  experience     roles at GEICO · Uber",
         "  projects       list case studies (alias: ls)",
         "  skills         the stack I reach for",
         "  lab            interactive demos in the Lab",
-        "  open <id>      open a case study  (e.g. open payment)",
+        "  open <id>      open a case study  (e.g. open compute-platform)",
         "  goto <section> jump to a section  (" + SECTIONS.join(", ") + ")",
         "  contact        how to reach me",
-        "  social         linkedin · leetcode",
+        "  github         my GitHub profile  (alias: social)",
         "  resume         résumé availability",
         "  clear          clear the screen (ctrl+l)",
         "  exit           close the terminal",
@@ -315,18 +315,16 @@ function buildCommands(clear: () => void, close: () => void): Record<string, (ar
       ].join("\n"),
 
     social: () => {
-      const s = siteConfig.socials as { linkedin?: string; leetcode?: string; github?: string };
-      const out: string[] = [];
-      if (s.linkedin) out.push(`linkedin   ${s.linkedin}`);
-      if (s.leetcode) out.push(`leetcode   ${s.leetcode}`);
-      if (s.github) out.push(`github     ${s.github}`);
-      return out.length ? out.join("\n") : "no public profiles linked yet.";
+      const s = siteConfig.socials as { github?: string };
+      return s.github ? `github     ${s.github}` : "no public profiles linked yet.";
+    },
+    github: () => {
+      const s = siteConfig.socials as { github?: string };
+      return s.github ? `github     ${s.github}` : "no public profiles linked yet.";
     },
     links: () => {
-      const s = siteConfig.socials as { linkedin?: string; leetcode?: string };
-      return [s.linkedin && `linkedin   ${s.linkedin}`, s.leetcode && `leetcode   ${s.leetcode}`]
-        .filter(Boolean)
-        .join("\n");
+      const s = siteConfig.socials as { github?: string };
+      return s.github ? `github     ${s.github}` : "no public profiles linked yet.";
     },
 
     resume: () =>

@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Vamsi Maram — Engineering, streaming.",
   description:
-    "Software engineer building reliable backend services, distributed systems, and full-stack products — high-concurrency microservices at IBM, real-time data systems at Infosys, and a high-performance product platform at PwC.",
+    "Software engineer with 4+ years building distributed systems, cloud infrastructure platforms, and fault-tolerant runtime layers — compute platforms and Kafka pipelines at GEICO, marketplace infrastructure at Uber.",
   openGraph: {
     title: "Vamsi Maram — Engineering, streaming.",
     description:
-      "Browse engineering stories the way you browse films. Backend, distributed systems, AI.",
+      "Browse engineering stories the way you browse films. Distributed systems, cloud infrastructure, reliability.",
     type: "website",
   },
 };

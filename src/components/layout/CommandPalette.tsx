@@ -120,33 +120,16 @@ export function CommandPalette() {
         close();
       },
     });
-    const socials = siteConfig.socials as {
-      linkedin?: string;
-      leetcode?: string;
-      github?: string;
-    };
-    if (socials.linkedin) {
+    const socials = siteConfig.socials as { github?: string };
+    if (socials.github) {
       list.push({
-        id: "ext-linkedin",
-        label: "Open LinkedIn",
-        hint: "linkedin.com",
+        id: "ext-github",
+        label: "Open GitHub",
+        hint: "github.com",
         group: "Links",
-        keywords: "profile connect",
+        keywords: "code repositories source",
         run: () => {
-          window.open(socials.linkedin, "_blank", "noopener,noreferrer");
-          close();
-        },
-      });
-    }
-    if (socials.leetcode) {
-      list.push({
-        id: "ext-leetcode",
-        label: "Open LeetCode",
-        hint: "leetcode.com",
-        group: "Links",
-        keywords: "problems algorithms dsa",
-        run: () => {
-          window.open(socials.leetcode, "_blank", "noopener,noreferrer");
+          window.open(socials.github, "_blank", "noopener,noreferrer");
           close();
         },
       });

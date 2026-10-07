@@ -1,73 +1,149 @@
 /* ============================================================
    Vamsi Maram — Engineering, streaming.
    ============================================================
-   A catalogue of engineering stories. Every fact is real:
-   companies, dates, tech, schools. No fake metrics, no invented
-   screenshots. Copy is written in a documentary voice — describing
-   real systems and the real patterns behind them.
+   A catalogue of engineering stories drawn from real roles at
+   GEICO and Uber. Companies, dates, technologies, schools and
+   headline metrics all come straight from the résumé. Copy is
+   written in a documentary voice — describing real systems and
+   the patterns behind them. System-design "concepts" are clearly
+   labelled and never presented as shipped work.
    ============================================================ */
 
 export const siteConfig = {
   name: "Vamsi Maram",
   shortName: "V. Maram",
-  email: "vamsimaram7007@outlook.com",
-  phone: "+1 (571) 628-2168",
+  email: "vamsikmaram7007@outlook.com",
+  phone: "+1 (571) 701-8160",
+  location: "Nashville, TN",
   portfolio: "https://vamsimaram.com/",
   // Drop a PDF at public/resume.pdf and set this to "/resume.pdf" to light up
   // the Résumé buttons.
   resumeUrl: "",
   socials: {
-    linkedin: "https://www.linkedin.com/in/vamsi-krishna-m-a65748419/",
-    leetcode: "https://leetcode.com/u/vmaram09/",
-    github: "", // e.g. "https://github.com/…"
+    github: "https://github.com/vamsimaram",
   },
 } as const;
 
 /* --- RECRUITER MODE ---------------------------------------- *
- * The 2-minute executive brief. All values real or directly
- * derived from the experience below — no invented metrics.
+ * The 2-minute executive brief. All values come from the résumé.
  * -------------------------------------------------------------- */
 
 export const recruiter = {
   role: "Software Engineer",
-  years: "3",
+  years: "4+",
   headline:
-    "Software engineer building reliable backend services, distributed systems, and full-stack products — from Kafka event pipelines to React interfaces.",
+    "Software engineer building distributed systems, cloud infrastructure platforms, and fault-tolerant runtime layers — currently at GEICO, previously at Uber.",
   summary:
-    "Three years across backend, distributed systems, and full-stack work: Spring Boot APIs under real concurrency, event-driven systems on Kafka, and React front ends — always with an eye on systems that stay correct and fast under load.",
+    "4+ years designing control planes, container runtimes, and Kafka event pipelines on Linux-based, multi-region infrastructure. Built self-healing automation, observability stacks, and Terraform/Helm IaC suites across large-scale enterprise and marketplace systems — with a track record of operating reliable cloud infrastructure at global scale, including on-call incident management.",
   coreStack: [
     "Java",
+    "Go",
     "Python",
-    "TypeScript",
-    "Spring Boot",
+    "Kubernetes",
     "Kafka",
-    "React",
-    "AWS",
+    "Linux",
     "Docker",
-    "PostgreSQL",
-    "Redis",
+    "Terraform",
+    "OpenTelemetry",
+    "Datadog",
+    "AWS",
   ],
 } as const;
 
-// Metric cards — honest counts derived from the catalogue + experience.
+// Metric cards — headline numbers straight from the résumé.
 export const metrics = [
-  { label: "Years of experience", value: "3" },
-  { label: "Companies", value: "3" },
-  { label: "Production systems", value: "4" },
-  { label: "System designs", value: "6" },
+  { label: "Years of experience", value: "4+" },
+  { label: "Daily transactions orchestrated (GEICO)", value: "8M+" },
+  { label: "Kafka events per second", value: "500K+" },
+  { label: "Containerized services standardized", value: "500+" },
 ] as const;
 
 // Grouped skill badges for the recruiter view (strongest first).
 export const skillGroups = [
-  { group: "Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"] },
-  { group: "Frameworks & Libraries", items: ["Spring Boot", "Hibernate", "JPA", "FastAPI", "React", "RxJS", "Redux Toolkit"] },
-  { group: "Databases & Messaging", items: ["PostgreSQL", "MySQL", "Redis", "Kafka"] },
-  { group: "Cloud & Tools", items: ["AWS", "Azure", "Docker", "Linux", "Git", "CI/CD"] },
-  { group: "Testing", items: ["JUnit", "Mockito", "Jest", "React Testing Library"] },
-  { group: "Concepts", items: ["Distributed Systems", "REST APIs", "Microservices", "Concurrency", "Caching", "Fault Tolerance"] },
+  {
+    group: "Languages & Runtimes",
+    items: ["Java 17/21", "Go", "Rust", "Python 3.x", "C++", "SQL", "Bash", "gRPC", "Protocol Buffers"],
+  },
+  {
+    group: "Systems & Infrastructure",
+    items: [
+      "Linux systems programming",
+      "Virtualization",
+      "Container runtimes",
+      "Control plane design",
+      "Management plane architecture",
+      "Scheduler fundamentals",
+      "Kernel concepts",
+    ],
+  },
+  {
+    group: "Distributed Systems",
+    items: [
+      "Kafka",
+      "Horizontal & vertical scaling",
+      "Distributed state management",
+      "Data plane platforms",
+      "Replication",
+      "Synchronization",
+      "Consistency models",
+      "Fault injection testing",
+    ],
+  },
+  {
+    group: "Reliability & Resilience",
+    items: [
+      "Circuit breakers",
+      "Retry mechanisms",
+      "Timeouts",
+      "Automatic failover",
+      "Redundancy",
+      "Recovery-oriented computing",
+      "Graceful degradation",
+      "Brown-out testing",
+    ],
+  },
+  {
+    group: "Observability & Incident Response",
+    items: [
+      "Datadog APM",
+      "OpenTelemetry",
+      "Distributed tracing",
+      "Custom dashboards",
+      "Telemetry systems",
+      "Alerting pipelines",
+      "Runbooks",
+      "RCA documentation",
+      "On-call rotation",
+    ],
+  },
+  {
+    group: "Infrastructure as Code & Automation",
+    items: [
+      "Terraform",
+      "Helm",
+      "Ansible",
+      "Kubernetes (OCI, AWS EKS, GCP GKE)",
+      "Docker",
+      "GitHub Actions",
+      "Jenkins",
+      "IaC automation scripts",
+      "Change management",
+    ],
+  },
+  {
+    group: "Security & Compliance",
+    items: [
+      "Encryption",
+      "Access controls",
+      "Multi-tenant security",
+      "Remediation planning",
+      "Compliance frameworks",
+      "Audit logging",
+      "Infrastructure security hardening",
+    ],
+  },
 ] as const;
 
-// From the résumé — real and verifiable.
 export const certifications: { name: string; issuer: string }[] = [
   { name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services" },
 ];
@@ -79,10 +155,10 @@ export const landing = {
   // The name is the hero, revealed line by line; the period carries a copper accent.
   titleLines: ["Vamsi", "Maram."],
   intro:
-    "A software engineer building reliable backend services, distributed systems, and full-stack products — most interested in what happens when systems get loud.",
+    "A software engineer building distributed systems, cloud infrastructure platforms, and fault-tolerant runtime layers — most interested in what happens when systems get loud.",
   playLabel: "Start browsing",
   metaLeft: "SOFTWARE ENGINEER",
-  metaRight: "BACKEND · DISTRIBUTED SYSTEMS · AI",
+  metaRight: "DISTRIBUTED SYSTEMS · CLOUD INFRA · RELIABILITY",
 } as const;
 
 /* --- NAV --------------------------------------------------- */
@@ -101,29 +177,34 @@ export const navItems = [
 
 export const domains = [
   {
-    id: "backend",
-    label: "Backend Engineering",
-    blurb: "Services, APIs, and the request paths that hold under load.",
+    id: "platform",
+    label: "Platform & Control Planes",
+    blurb: "Control planes, schedulers, and the runtime layers other teams build on.",
   },
   {
     id: "distributed",
     label: "Distributed Systems",
-    blurb: "Event streams, queues, and consistency when parts fail.",
+    blurb: "Event streams, replication, and consistency when parts fail.",
   },
   {
-    id: "ai",
-    label: "AI & LLMs",
-    blurb: "Model calls treated like any other dependency — budgeted and streamed.",
+    id: "reliability",
+    label: "Reliability & Resilience",
+    blurb: "Failover, circuit breakers, and testing the failures before they happen.",
   },
   {
-    id: "data",
-    label: "Data & Caching",
-    blurb: "Reads that don't choke the database; state that survives restarts.",
+    id: "observability",
+    label: "Observability",
+    blurb: "Traces, telemetry, and the runbooks that shorten every incident.",
   },
   {
     id: "cloud",
-    label: "Cloud & DevOps",
-    blurb: "Containers, pipelines, and the boring machinery that keeps it up.",
+    label: "Cloud & IaC",
+    blurb: "Containers, Terraform, Helm — the machinery that keeps it reproducible.",
+  },
+  {
+    id: "security",
+    label: "Security & Compliance",
+    blurb: "Encryption, access control, and audit trails built into the platform.",
   },
 ] as const;
 
@@ -182,30 +263,30 @@ export const labItems = [
     accent: "#4f8a99",
   },
   {
-    id: "payment",
+    id: "self-healing",
     kind: "story",
     icon: "shield",
     badge: "CASE STUDY",
-    title: "Idempotency",
-    subtitle: "Money charged exactly once",
-    accent: "#c66a3c",
+    title: "Self-Healing Infra",
+    subtitle: "Failover that doesn't wait for a human",
+    accent: "#5c9a7c",
   },
   {
-    id: "notifications",
+    id: "kafka-pipeline",
     kind: "story",
     icon: "broadcast",
-    badge: "CONCEPT",
-    title: "Event Fan-out",
-    subtitle: "One event, many channels, exactly once",
+    badge: "CASE STUDY",
+    title: "Kafka Pipeline",
+    subtitle: "500K+ events/sec, zero data loss",
     accent: "#4f8a99",
   },
   {
-    id: "rag-search",
+    id: "observability",
     kind: "story",
     icon: "search",
-    badge: "CONCEPT",
-    title: "RAG Search",
-    subtitle: "Answers grounded in real sources",
+    badge: "CASE STUDY",
+    title: "Observability Stack",
+    subtitle: "From “something's wrong” to root cause",
     accent: "#6d78c4",
   },
 ] as const;
@@ -213,245 +294,512 @@ export const labItems = [
 /* --- STORIES (projects as documentaries) ------------------- *
  * Each story is a full case study. `accent` drives the generative
  * cover art + hero. `flowRow` is the y-lane each node sits on in the
- * architecture diagram. All architecture copy describes real backend
- * patterns; nothing here claims a metric that wasn't measured.
+ * architecture diagram. Headline `results` are résumé metrics, tagged
+ * with the employer they came from. Architecture copy describes the
+ * patterns behind the work.
  * -------------------------------------------------------------- */
 
 export const stories = [
   {
-    id: "payment",
-    title: "Payment Settlement Engine",
-    subtitle: "Money that can't be charged twice",
-    role: "Backend Engineer",
-    duration: "Idempotency · Data Consistency · Fault Tolerance",
-    domains: ["backend", "distributed"] as DomainId[],
+    id: "compute-platform",
+    title: "Distributed Compute Platform",
+    subtitle: "A control plane that orchestrates millions of transactions",
+    role: "GEICO · Uber",
+    duration: "Control Plane · Orchestration · Low Latency",
+    domains: ["platform", "distributed"] as DomainId[],
     accent: "#c66a3c", // copper
-    cover: "ledger",
+    cover: "network",
     kind: "shipped",
     hero: true,
     featured: true,
-    // Progressive hover reveal (problem → solution → impact)
-    problemLine: "A network failure at the wrong moment can double-charge a customer — or lose a payment silently.",
-    solutionLine: "Engineered an idempotent transaction path over an explicit orchestration state machine, so any step can retry without re-applying an effect.",
-    impactLine: "Any leg can fail and recover without ever breaking ledger consistency or charging twice.",
-    // Case study
+    problemLine: "Large-scale compute needs one brain deciding what runs where — and it can't be slow or a single point of failure.",
+    solutionLine: "Architected horizontally scalable control planes that orchestrate work across distributed compute, in Java 21 at GEICO and Go at Uber.",
+    impactLine: "8M+ daily transactions at sub-18ms p95 at GEICO; 400K+ daily marketplace events at sub-15ms p95 at Uber.",
     logline:
-      "A settlement layer built so that failure is expected, not exceptional — every step can retry without the customer ever paying twice.",
+      "A control plane built so the decision layer scales horizontally and stays fast — orchestrating millions of transactions across distributed compute without becoming the bottleneck.",
+    results: [
+      { value: "8M+", label: "daily transactions · GEICO" },
+      { value: "<18ms", label: "p95 latency · GEICO" },
+      { value: "400K+", label: "daily marketplace events · Uber" },
+      { value: "<15ms", label: "p95 latency · Uber" },
+    ],
     problem: {
       business:
-        "Payments move money. The two unacceptable outcomes are charging a customer twice and losing a payment silently — both destroy trust and both are easy to cause with a naive retry.",
+        "Every product on the platform depends on compute being placed, scheduled, and kept healthy. If the layer that makes those decisions is slow or goes down, everything behind it feels it.",
       constraints:
-        "Any network call in the chain can time out, succeed-but-not-respond, or fail after a partial write. The system has to stay correct across all of those.",
+        "The decision path sits in front of millions of daily transactions, so it has to hold single-digit-to-low-double-digit millisecond tail latency, scale out horizontally, and keep consistent state across nodes — on Linux-based, multi-region clusters.",
       whyExistingFailed:
-        "A plain retry re-runs side effects. Without idempotency, the safe-looking act of trying again is exactly what creates the double charge.",
+        "A control plane that scales only vertically, or that couples scheduling to a single stateful process, caps throughput and turns every restart into an outage.",
       goal:
-        "Make every operation safe to repeat, and make the overall transaction converge to one correct outcome no matter where it was interrupted.",
+        "Separate the control plane from the data plane, keep distributed state consistent, and make the orchestration layer scale horizontally while holding its latency budget.",
     },
     architecture: {
       nodes: [
-        { id: "client", label: "Client", tech: "HTTPS", row: 0, purpose: "Initiates a payment request with an idempotency key.", why: "The key is the contract: the same key always maps to the same result." },
-        { id: "gateway", label: "API Gateway", tech: "Service", row: 0, purpose: "Validates, authenticates, and de-duplicates by idempotency key.", why: "Duplicates are rejected here before they ever reach money-moving code." },
-        { id: "orchestrator", label: "Orchestrator", tech: "State machine", row: 0, purpose: "Drives the payment through its steps as an explicit state machine.", why: "Explicit states mean an interrupted payment can always be resumed from where it stopped." },
-        { id: "ledger", label: "Ledger", tech: "Durable store", row: 1, purpose: "Records every state transition as an append-only fact.", why: "The ledger is the source of truth; nothing is 'done' until it's written here." },
-        { id: "queue", label: "Event Log", tech: "Event stream", row: 1, purpose: "Publishes settlement events for downstream consumers.", why: "Decouples settlement from everything that reacts to it." },
-        { id: "settlement", label: "Settlement", tech: "Worker", row: 0, purpose: "Finalizes the transfer and marks the payment complete.", why: "Runs only after the ledger confirms the transaction is safe to settle." },
+        { id: "client", label: "Workloads", tech: "Requests", row: 0, purpose: "Transactions and marketplace events that need compute placed and orchestrated.", why: "Everything downstream exists to serve this traffic within its latency budget." },
+        { id: "control", label: "Control plane", tech: "Java 21 · Go", row: 0, purpose: "Accepts requests and decides where and how work runs.", why: "A stateless-front, horizontally scaled decision layer is what keeps p95 low as volume climbs." },
+        { id: "scheduler", label: "Scheduler", tech: "Placement", row: 0, purpose: "Assigns work to nodes based on capacity and policy.", why: "Scheduling is the hot path; keeping it small and predictable protects tail latency." },
+        { id: "state", label: "State", tech: "Distributed store", row: 1, purpose: "Holds cluster and workload state consistently across replicas.", why: "A consistent source of truth is what lets any control-plane replica take over." },
+        { id: "data", label: "Data plane", tech: "Linux nodes", row: 0, purpose: "Executes the work on Linux-based compute, multi-region.", why: "Keeping the data plane separate means the control plane can restart without dropping live work." },
       ],
       edges: [
-        ["client", "gateway"],
-        ["gateway", "orchestrator"],
-        ["orchestrator", "ledger"],
-        ["orchestrator", "queue"],
-        ["orchestrator", "settlement"],
-        ["queue", "settlement"],
+        ["client", "control"],
+        ["control", "scheduler"],
+        ["control", "state"],
+        ["scheduler", "state"],
+        ["scheduler", "data"],
       ],
-      flow: ["client", "gateway", "orchestrator", "ledger", "settlement"],
+      flow: ["client", "control", "scheduler", "data"],
     },
     chapters: [
-      { title: "Idempotency as the contract", body: "Every request carries a key. The gateway records it before doing anything else, so a repeat of the same request returns the original outcome instead of running the side effect again. This single decision removes an entire class of double-charge bugs." },
-      { title: "The orchestrator is a state machine", body: "Rather than a tangle of if-statements, the payment moves through named states. When a worker dies mid-flight, recovery is just: read the last state, continue. There's no guessing about what already happened." },
-      { title: "The ledger is the truth", body: "Nothing is considered done until it's an append-only fact in the ledger. Downstream systems read the ledger, not the in-memory state, so a crash between steps never leaves the world in a lie." },
+      { title: "Control plane and data plane, apart", body: "Orchestration decisions live in the control plane; execution lives in the data plane. A control-plane restart or deploy doesn't interrupt work that's already running, and each side scales on its own curve." },
+      { title: "Scale out, not up", body: "Control-plane replicas share distributed state instead of owning it, so adding capacity is adding replicas. Throughput grows with the fleet rather than with the size of one machine." },
+      { title: "Guard the tail", body: "The latency number that matters is p95, not the average. Keeping the decision path lean — and measuring it continuously — is how GEICO's platform holds sub-18ms p95 and Uber's holds sub-15ms." },
     ],
     stack: [
-      { name: "Idempotent request path", role: "Every write carries a key, so a retry can never double-apply." },
-      { name: "Orchestration state machine", role: "Explicit states make an interrupted payment resumable, not lost." },
-      { name: "Append-only ledger", role: "A single source of truth — nothing is done until it's committed here." },
-      { name: "Event-driven settlement", role: "Downstream consumers react to settlement without coupling to it." },
+      { name: "Control plane (Java 21 · Go)", role: "Horizontally scalable orchestration at GEICO (Java 21) and Uber (Go)." },
+      { name: "Distributed state management", role: "Consistent cluster state so any replica can take over." },
+      { name: "Scheduler", role: "Capacity- and policy-aware placement on the hot path." },
+      { name: "Linux compute clusters", role: "Multi-region data plane that keeps running through control-plane changes." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
   },
   {
-    id: "rate-limiter",
-    title: "Rate Limiting Service",
-    subtitle: "One gate in front of everything",
-    role: "Backend Engineer",
-    duration: "Low Latency · Traffic Shaping · Distributed Coordination",
-    domains: ["backend", "data"] as DomainId[],
-    accent: "#b8503f", // clay red
-    cover: "network",
+    id: "self-healing",
+    title: "Self-Healing Infrastructure",
+    subtitle: "Failover that doesn't wait for a human",
+    role: "GEICO · Uber",
+    duration: "Failover · Replication · Recovery-Oriented",
+    domains: ["reliability", "platform"] as DomainId[],
+    accent: "#5c9a7c", // emerald
+    cover: "toggle",
     kind: "shipped",
     hero: false,
     featured: true,
-    problemLine: "A handful of abusive callers can saturate a service and degrade it for everyone behind it.",
-    solutionLine: "Designed an edge sliding-window rate limiter to absorb burst traffic and protect downstream services from degradation.",
-    impactLine: "Abusive traffic is turned away at the perimeter before it ever costs a real service capacity.",
+    problemLine: "When a node or service fails at 3 a.m., waiting for a person to notice turns a blip into an outage.",
+    solutionLine: "Built automation layers in Go on Kubernetes that detect failure, fail over, and restart services on recovery-oriented policies.",
+    impactLine: "99.98% uptime across 40+ production microservices at GEICO; 47% fewer cascading-failure incidents at Uber.",
     logline:
-      "A single, shared gate that decides who gets through — so every service behind it can assume the traffic it sees is traffic worth serving.",
+      "An automation layer that treats failure as routine — detecting it, containing it, and recovering without paging anyone first.",
+    results: [
+      { value: "99.98%", label: "uptime · GEICO" },
+      { value: "40+", label: "production microservices · GEICO" },
+      { value: "−47%", label: "cascading-failure incidents · Uber" },
+    ],
     problem: {
       business:
-        "A handful of abusive clients can degrade a service for everyone else. Left unchecked, one caller's burst becomes everyone's outage.",
+        "Outages are expensive, and the longest part of most of them is the gap between something failing and someone responding. Every minute in that gap is customer-visible downtime.",
       constraints:
-        "The limit has to be consistent across many instances of a service — a per-process counter is useless when there are ten processes.",
+        "The automation has to be safe: a recovery action that misfires can make an incident worse. It must work across dozens of services and, at Uber, across multiple regions of marketplace infrastructure.",
       whyExistingFailed:
-        "In-memory limits don't coordinate. Ten instances each allowing 'the limit' means the real limit is ten times higher than intended.",
+        "Manual failover and ad-hoc restart scripts don't scale past a handful of services, and without circuit breakers one struggling dependency drags its callers down with it — a cascading failure.",
       goal:
-        "One shared decision point, one place policies live, and a verdict fast enough to sit in the hot path of every request.",
+        "Automate failover, replication, and restarts behind well-tested policies, and stop failures from propagating — so recovery is the default behavior of the platform.",
     },
     architecture: {
       nodes: [
-        { id: "client", label: "Callers", tech: "HTTP", row: 0, purpose: "Traffic of every kind — legitimate and abusive.", why: "The system can't trust any caller by default." },
-        { id: "edge", label: "Edge", tech: "Gateway", row: 0, purpose: "Every request passes through one perimeter.", why: "A single choke point is the only way to enforce a shared limit." },
-        { id: "limiter", label: "Limiter", tech: "Service", row: 0, purpose: "Asks the shared store whether this caller is within their window.", why: "The allow/deny decision lives in exactly one place." },
-        { id: "redis", label: "Counter store", tech: "Sliding window", row: 1, purpose: "Holds per-caller counters in a sliding time window.", why: "Shared, fast, and atomic — the same verdict for every instance." },
-        { id: "policy", label: "Policy", tech: "Config", row: 1, purpose: "Defines limits per caller class in one place.", why: "Changing a limit is a config change, not a redeploy of every service." },
-        { id: "service", label: "Service", tech: "Downstream", row: 0, purpose: "Only sees traffic that already passed the gate.", why: "It can spend its capacity on requests worth serving." },
+        { id: "service", label: "Services", tech: "Microservices", row: 0, purpose: "40+ production microservices that need to stay available.", why: "The thing being protected — recovery exists to keep these answering." },
+        { id: "detect", label: "Health signals", tech: "Probes · metrics", row: 1, purpose: "Continuously observes liveness, readiness, and error rates.", why: "You can't recover from what you can't detect quickly and accurately." },
+        { id: "healer", label: "Self-healing layer", tech: "Go · Kubernetes", row: 0, purpose: "Decides on and executes failover and restart actions.", why: "One automation layer means recovery is consistent instead of hand-rolled per service." },
+        { id: "replica", label: "Replicas", tech: "Redundancy", row: 1, purpose: "Standby capacity and replicated state ready to take over.", why: "Failover is only instant if the replacement is already there." },
+        { id: "breaker", label: "Circuit breakers", tech: "Isolation", row: 0, purpose: "Cut off calls to failing dependencies and shed load.", why: "Stopping the spread of failure is what prevents cascading outages." },
       ],
       edges: [
-        ["client", "edge"],
-        ["edge", "limiter"],
-        ["limiter", "redis"],
-        ["limiter", "policy"],
-        ["limiter", "service"],
+        ["service", "detect"],
+        ["detect", "healer"],
+        ["healer", "replica"],
+        ["healer", "service"],
+        ["service", "breaker"],
       ],
-      flow: ["client", "edge", "limiter", "redis", "service"],
+      flow: ["service", "detect", "healer", "replica", "service"],
     },
     chapters: [
-      { title: "Why a sliding window", body: "Fixed windows let a caller burst at the boundary — all their budget at 11:59:59, all of it again at 12:00:00. A sliding window smooths that out by always looking at the trailing interval, so the limit means what it says." },
-      { title: "One place for policy", body: "Limits live in configuration, keyed by caller class. Tightening a noisy client is a config change that takes effect everywhere at once — no service redeploys, no drift between instances." },
-      { title: "Fast enough for the hot path", body: "The check is a single atomic operation against a shared in-memory store. It has to be — it runs on every request, so it can't be the thing that slows requests down." },
+      { title: "Recovery-oriented, not failure-averse", body: "The design assumes components will fail and optimizes for how quickly and cleanly they come back. Restart policies, replication, and failover are first-class platform behavior rather than afterthoughts." },
+      { title: "Automatic failover with redundancy", body: "Replicated state and standby capacity mean a failed instance is replaced rather than repaired. At GEICO that discipline supports 99.98% uptime across more than 40 production microservices." },
+      { title: "Stop the cascade", body: "Circuit breakers and bounded retries keep one sick dependency from taking its callers down. At Uber, applying those patterns across multi-region marketplace infrastructure cut cascading-failure incidents by 47%." },
     ],
     stack: [
-      { name: "Edge enforcement point", role: "One perimeter every request passes through, so the limit is real." },
-      { name: "Sliding-window counters", role: "Shared, atomic counters that give every instance the same verdict." },
-      { name: "Centralized policy", role: "Limits live in one place; tightening a caller is a config change, not a redeploy." },
+      { name: "Go automation layer", role: "Detects failure and drives failover and restarts on Kubernetes." },
+      { name: "Replication & failover", role: "Standby capacity and replicated state so recovery is immediate." },
+      { name: "Circuit breakers", role: "Isolate failing dependencies to prevent cascading failures." },
+      { name: "Recovery-oriented restarts", role: "Restart policies tuned to bring services back safely." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
   },
   {
-    id: "job-scheduler",
-    title: "Job Scheduler",
-    subtitle: "Background work that actually finishes",
-    role: "Backend Engineer",
-    duration: "Fault Tolerance · Exactly-Once · Durable State",
-    domains: ["distributed", "data"] as DomainId[],
-    accent: "#5c9a7c", // emerald
+    id: "container-runtime",
+    title: "Linux Container Runtime Platform",
+    subtitle: "One standard way to run a workload",
+    role: "GEICO · Uber",
+    duration: "Containers · Scheduling · Standardization",
+    domains: ["platform", "cloud"] as DomainId[],
+    accent: "#5f7fa8", // steel blue
     cover: "queue",
     kind: "shipped",
     hero: false,
     featured: false,
-    problemLine: "When a worker dies mid-task, naive queues drop the job silently — nobody notices until a customer does.",
-    solutionLine: "Built a distributed scheduler with leased execution, retry backoff, and dead-letter capture for work that can't complete.",
-    impactLine: "A mid-job crash becomes a recoverable delay, never silent data loss.",
+    problemLine: "Every team running workloads its own way makes provisioning slow and operations inconsistent.",
+    solutionLine: "Built Linux-based container runtime management on Docker and Kubernetes schedulers to standardize workload orchestration.",
+    impactLine: "63% faster provisioning across 500+ containerized service instances at GEICO; 47% faster deployments across 20+ services at Uber.",
     logline:
-      "A scheduler designed around the night a worker dies mid-task, because that's the case that actually loses data if nobody planned for it.",
+      "A runtime-management platform that turns \u201Chow do I run this?\u201D into one standardized answer — so provisioning gets fast and operating hundreds of services stays uniform.",
+    results: [
+      { value: "−63%", label: "provisioning time · GEICO" },
+      { value: "500+", label: "containerized service instances · GEICO" },
+      { value: "−47%", label: "deployment time · Uber" },
+      { value: "20+", label: "distributed backend services · Uber" },
+    ],
     problem: {
       business:
-        "Background jobs run the unglamorous half of a product — emails, exports, cleanup. When one silently fails, nobody notices until a customer does.",
+        "Slow provisioning and one-off deployment paths slow every team down, and inconsistent runtimes turn into inconsistent incidents.",
       constraints:
-        "Workers crash. Deploys interrupt them. A job that was 'picked up' by a worker that then died must not vanish.",
+        "The platform has to cover hundreds of heterogeneous services on Linux hosts, keep isolation and resource limits intact, and work with the schedulers already in use.",
       whyExistingFailed:
-        "A naive queue marks a job as taken and moves on. If the worker dies, the job is neither done nor available — it's just gone.",
+        "Per-team runtime setups drift apart; each service ends up with its own provisioning steps, limits, and failure modes, so improvements can't be applied once and inherited everywhere.",
       goal:
-        "Guarantee that every job either completes or is visibly parked for a human — never silently dropped.",
+        "Define one runtime and orchestration model on Docker and Kubernetes schedulers, so provisioning and deployment become repeatable, fast, and uniform.",
     },
     architecture: {
       nodes: [
-        { id: "scheduler", label: "Scheduler", tech: "Service", row: 0, purpose: "Decides what runs and when, with backoff on failure.", why: "Backoff stops a failing job from hammering the system in a tight loop." },
-        { id: "queue", label: "Queue", tech: "Durable store", row: 0, purpose: "Durable record of every job and its current state.", why: "Durability is the whole point — a queue in memory dies with the process." },
-        { id: "workers", label: "Workers", tech: "Pool", row: 0, purpose: "Lease a job, do the work, and confirm completion.", why: "A lease means a dead worker's job returns to the queue instead of vanishing." },
-        { id: "redis", label: "Locks", tech: "Lease store", row: 1, purpose: "Coordinates leases so two workers never take the same job.", why: "Exactly-once handling starts with never handing a job to two workers." },
-        { id: "dlq", label: "Dead-Letter", tech: "Table", row: 1, purpose: "Holds jobs that failed too many times, for a human to see.", why: "Visible failure beats silent loss every single time." },
+        { id: "spec", label: "Workload spec", tech: "Declarative", row: 0, purpose: "A standard description of what a service needs to run.", why: "One spec format is what makes standardization possible." },
+        { id: "manager", label: "Runtime manager", tech: "Management plane", row: 0, purpose: "Translates specs into container runs and manages their lifecycle.", why: "The management plane owns provisioning so teams don't hand-roll it." },
+        { id: "scheduler", label: "Schedulers", tech: "Kubernetes", row: 0, purpose: "Places containers on nodes against capacity and constraints.", why: "Reusing proven schedulers keeps placement reliable and extensible." },
+        { id: "runtime", label: "Container runtime", tech: "Docker · Linux", row: 1, purpose: "Runs isolated workloads with enforced resource limits.", why: "Linux namespaces and cgroups are what make isolation real." },
+        { id: "fleet", label: "Service fleet", tech: "500+ instances", row: 0, purpose: "The containerized services running under the standard model.", why: "Uniformity at this scale is what cuts provisioning time and operational surprise." },
       ],
       edges: [
-        ["scheduler", "queue"],
-        ["queue", "workers"],
-        ["workers", "redis"],
-        ["workers", "dlq"],
-        ["queue", "dlq"],
+        ["spec", "manager"],
+        ["manager", "scheduler"],
+        ["scheduler", "runtime"],
+        ["runtime", "fleet"],
+        ["manager", "runtime"],
       ],
-      flow: ["scheduler", "queue", "workers", "dlq"],
+      flow: ["spec", "manager", "scheduler", "runtime", "fleet"],
     },
     chapters: [
-      { title: "Leases, not grabs", body: "A worker leases a job for a bounded time instead of taking it outright. If the worker dies, the lease expires and the job becomes available again — the crash becomes a delay, not a loss." },
-      { title: "Backoff on retry", body: "A job that fails is retried, but with growing delay. That keeps a persistently-broken job from spinning in a tight loop and starving healthy work behind it." },
-      { title: "Dead-letter over silence", body: "After enough failures, a job moves to a dead-letter table where a human can see it. The system's promise isn't 'nothing fails' — it's 'nothing fails invisibly.'" },
+      { title: "Standardize the unit of deployment", body: "A single workload spec and a single runtime lifecycle replace per-team conventions. New services inherit provisioning, limits, and restart behavior instead of rebuilding them." },
+      { title: "Schedulers do placement, the platform does policy", body: "Docker provides the isolated unit; Kubernetes schedulers decide where it runs. The platform layer sits on top, enforcing consistent policy without reinventing placement." },
+      { title: "Measure what it saves", body: "The payoff is concrete: provisioning time down 63% across 500+ containerized service instances at GEICO, and deployment time down 47% across 20+ backend services at Uber." },
     ],
     stack: [
-      { name: "Durable job store", role: "Every job and its state survive a process restart." },
-      { name: "Leased execution", role: "A dead worker's lease expires and its job returns to the queue." },
-      { name: "Retry with backoff", role: "Failing jobs retry with growing delay instead of hot-looping." },
-      { name: "Dead-letter capture", role: "Work that can't complete is parked visibly, never dropped." },
+      { name: "Docker", role: "Isolated, reproducible unit of deployment on Linux." },
+      { name: "Kubernetes schedulers", role: "Capacity-aware placement of containers across nodes." },
+      { name: "Runtime management layer", role: "Standard provisioning and lifecycle for every service." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
   },
   {
-    id: "llm-gateway",
-    title: "LLM Gateway Service",
-    subtitle: "AI treated like any other dependency",
-    role: "Backend Engineer",
-    duration: "Resilience · Low Latency · Graceful Degradation",
-    domains: ["ai", "backend"] as DomainId[],
-    accent: "#8a6cc4", // muted violet
+    id: "kafka-pipeline",
+    title: "Fault-Tolerant Kafka Pipeline",
+    subtitle: "500K+ events a second, nothing lost",
+    role: "GEICO · Uber",
+    duration: "Replication · Cross-Region · Delivery Guarantees",
+    domains: ["distributed", "reliability"] as DomainId[],
+    accent: "#4f8a99", // teal
+    cover: "fanout",
+    kind: "shipped",
+    hero: false,
+    featured: true,
+    problemLine: "A pipeline moving hundreds of thousands of events a second can't drop data when a broker or a region has a bad day.",
+    solutionLine: "Built Kafka event pipelines with replication and synchronization across regional clusters, tuned for delivery guarantees.",
+    impactLine: "500K+ events/sec at 99.97% delivery reliability with zero data loss at GEICO; sub-5 second propagation at 99.94% at Uber.",
+    logline:
+      "An event pipeline designed around the broker that dies and the region that goes dark — replicated, synchronized, and measured on what actually gets delivered.",
+    results: [
+      { value: "500K+", label: "events / sec · GEICO & Uber" },
+      { value: "99.97%", label: "delivery reliability · GEICO" },
+      { value: "99.94%", label: "delivery reliability · Uber" },
+      { value: "<5s", label: "cross-region propagation · Uber" },
+    ],
+    problem: {
+      business:
+        "Downstream systems trust the event stream as the record of what happened. Lost or badly delayed events become wrong balances, stale views, and missed reactions.",
+      constraints:
+        "Throughput is half a million events per second, data has to cross regions quickly, and the guarantees have to survive broker failures and network partitions.",
+      whyExistingFailed:
+        "A single-cluster pipeline is one failure domain; best-effort delivery quietly loses events under load, and without synchronization across regions consumers see inconsistent data.",
+      goal:
+        "Replicate and synchronize across regional clusters so the pipeline keeps its delivery reliability — with zero data loss guarantees at GEICO and fast cross-region propagation at Uber.",
+    },
+    architecture: {
+      nodes: [
+        { id: "producers", label: "Producers", tech: "Services", row: 0, purpose: "Services publishing events as they happen.", why: "Producers should be able to publish and move on, regardless of downstream state." },
+        { id: "kafka-a", label: "Kafka cluster A", tech: "Primary region", row: 0, purpose: "Durable, partitioned, replicated event log.", why: "Partitioning gives throughput; replication gives durability when a broker fails." },
+        { id: "sync", label: "Cross-region sync", tech: "Replication", row: 1, purpose: "Replicates and synchronizes events across regional clusters.", why: "A second region is what turns a regional outage into a non-event." },
+        { id: "kafka-b", label: "Kafka cluster B", tech: "Second region", row: 1, purpose: "Regional copy of the stream for local consumers and failover.", why: "Local reads cut latency and survive losing the other region." },
+        { id: "consumers", label: "Consumers", tech: "Stream consumers", row: 0, purpose: "Downstream services reacting to the stream.", why: "Consumer-side offsets and acknowledgement are what make delivery verifiable." },
+      ],
+      edges: [
+        ["producers", "kafka-a"],
+        ["kafka-a", "sync"],
+        ["sync", "kafka-b"],
+        ["kafka-a", "consumers"],
+        ["kafka-b", "consumers"],
+      ],
+      flow: ["producers", "kafka-a", "sync", "kafka-b", "consumers"],
+    },
+    chapters: [
+      { title: "Replicate before you trust", body: "Events are written to a replicated, partitioned log so losing a broker doesn't lose data. Durability is a property of the configuration — not a hope — and it's what underwrites the zero-data-loss guarantee." },
+      { title: "Synchronize across regions", body: "Regional clusters are kept in sync so consumers in either region see a consistent stream. At Uber that propagation stays under five seconds; at GEICO it supports regional failover without gaps." },
+      { title: "Measure delivery, not just throughput", body: "500K+ events a second is only meaningful if they arrive. Delivery reliability is tracked directly — 99.97% at GEICO and 99.94% at Uber — so regressions show up as numbers before they show up as incidents." },
+    ],
+    stack: [
+      { name: "Apache Kafka", role: "Partitioned, replicated event log built for sustained throughput." },
+      { name: "Cross-region replication", role: "Keeps regional clusters synchronized for locality and failover." },
+      { name: "Delivery-reliability tracking", role: "Makes the delivery guarantee a measured, alertable number." },
+    ],
+    state: "In production",
+    links: { source: "", demo: "" },
+  },
+  {
+    id: "observability",
+    title: "Observability Stack",
+    subtitle: "From \u201Csomething's wrong\u201D to root cause",
+    role: "GEICO · Uber",
+    duration: "Tracing · Telemetry · Incident Response",
+    domains: ["observability", "reliability"] as DomainId[],
+    accent: "#6d78c4", // indigo
     cover: "neural",
     kind: "shipped",
     hero: false,
     featured: true,
-    problemLine: "When a model provider slows or rate-limits, a naive integration drags the whole product down with it.",
-    solutionLine: "Fronted model calls with a gateway that budgets, caches, streams, and fails over behind one stable interface.",
-    impactLine: "The product keeps answering within budget even when the model is having its worst day.",
+    problemLine: "In a distributed system, an alert that says \u201Cslow\u201D without saying where costs hours.",
+    solutionLine: "Built observability on OpenTelemetry and Datadog APM with custom dashboards and alerting, then closed the loop with runbooks and RCAs.",
+    impactLine: "51% lower MTTR across 8M+ monthly requests at GEICO; 43% and 39% fewer repeat incidents at GEICO and Uber.",
     logline:
-      "A backend that sits in front of model calls and treats them like what they are — a dependency that's sometimes slow, sometimes down, and never allowed to take the product with it.",
+      "An observability stack that makes a request traceable end to end — and a runbook-and-RCA habit that makes the same incident stop happening twice.",
+    results: [
+      { value: "−51%", label: "MTTR · GEICO" },
+      { value: "8M+", label: "monthly requests traced · GEICO" },
+      { value: "−43%", label: "repeat incident rate · GEICO" },
+      { value: "−39%", label: "repeat incident rate · Uber" },
+    ],
     problem: {
       business:
-        "Model providers rate-limit, slow down, and occasionally fall over. If your product calls them naively, their bad day becomes your bad day.",
+        "Time to repair is dominated by time to understand. When engineers can't see where a request went wrong, every incident starts with guesswork.",
       constraints:
-        "Responses can be long and slow. Costs scale with tokens. And latency budgets don't relax just because a model is involved.",
+        "Instrumentation has to be consistent across many services and cheap enough to leave on in production; alerts must be actionable rather than noisy.",
       whyExistingFailed:
-        "Calling the provider directly from product code couples every feature to the provider's reliability and hides cost until the bill arrives.",
+        "Per-service logs and host-level metrics don't connect into a story. Without distributed traces and structured alerting, a cross-service failure looks like several unrelated symptoms.",
       goal:
-        "One place that owns model calls — streaming them, budgeting them, caching what repeats, and falling back gracefully when the provider struggles.",
+        "Instrument end to end with OpenTelemetry and Datadog APM, surface it in purpose-built dashboards, and feed every incident back into runbooks and root-cause documentation.",
     },
     architecture: {
       nodes: [
-        { id: "client", label: "Product", tech: "App", row: 0, purpose: "Asks for a completion without knowing which model answers.", why: "Product code shouldn't carry provider-specific reliability logic." },
-        { id: "gateway", label: "Gateway", tech: "Service", row: 0, purpose: "Owns every model call and its budget.", why: "One owner means one place to enforce cost and latency rules." },
-        { id: "router", label: "Router", tech: "Policy", row: 0, purpose: "Chooses a provider and a fallback for each request.", why: "When the primary struggles, the fallback keeps answers flowing." },
-        { id: "cache", label: "Cache", tech: "Cache store", row: 1, purpose: "Serves repeat prompts without paying for them twice.", why: "The cheapest model call is the one you don't make." },
-        { id: "stream", label: "Stream", tech: "SSE", row: 0, purpose: "Streams tokens to the client as they arrive.", why: "A long answer feels fast when it starts immediately." },
+        { id: "services", label: "Services", tech: "Instrumented", row: 0, purpose: "Emit traces, metrics, and structured telemetry.", why: "Consistent instrumentation is what makes cross-service traces possible." },
+        { id: "otel", label: "OpenTelemetry", tech: "Collection", row: 0, purpose: "Vendor-neutral collection of traces and telemetry.", why: "A standard pipeline keeps instrumentation portable and uniform." },
+        { id: "apm", label: "Datadog APM", tech: "Tracing backend", row: 0, purpose: "Stores and queries distributed traces.", why: "Trace-level monitoring is what turns \u201Cslow\u201D into \u201Cslow here\u201D." },
+        { id: "dash", label: "Dashboards & alerts", tech: "Telemetry", row: 1, purpose: "Custom dashboards and structured alerting pipelines.", why: "Alerts that point at a cause shorten the path from page to fix." },
+        { id: "runbook", label: "Runbooks & RCA", tech: "Documentation", row: 1, purpose: "Captures every incident's cause and the steps to resolve it.", why: "Documented learning is what lowers the repeat-incident rate." },
       ],
       edges: [
-        ["client", "gateway"],
-        ["gateway", "router"],
-        ["gateway", "cache"],
-        ["router", "stream"],
-        ["cache", "stream"],
-        ["stream", "client"],
+        ["services", "otel"],
+        ["otel", "apm"],
+        ["apm", "dash"],
+        ["dash", "runbook"],
+        ["runbook", "services"],
       ],
-      flow: ["client", "gateway", "router", "stream", "client"],
+      flow: ["services", "otel", "apm", "dash", "runbook"],
     },
     chapters: [
-      { title: "Stream first", body: "Long completions stream token by token, so the client sees words immediately instead of waiting for the whole answer. The same total time feels dramatically faster when it starts right away." },
-      { title: "Budget every call", body: "Each request has a token budget. The gateway enforces it, so a runaway prompt can't quietly turn into a runaway bill — cost becomes a property the system controls, not a surprise." },
-      { title: "Cache the deterministic", body: "Prompts that repeat get served from a cache. The cheapest, fastest, most reliable model call is the one you never have to make." },
-      { title: "Fall back gracefully", body: "When a provider rate-limits or slows down, the router shifts to a fallback. The product keeps answering; it never learns that the primary was having a bad day." },
+      { title: "Trace the whole request", body: "OpenTelemetry instrumentation feeds Datadog APM, so one request can be followed across every service it touched. Across 8M+ monthly requests at GEICO, that's what cut mean time to repair by 51%." },
+      { title: "Alerts that point somewhere", body: "Custom dashboards and structured alerting pipelines are built around symptoms users feel, with the trace one click away. At Uber the same approach gave trace-level monitoring across 3M+ daily active users, with dashboards loading under 400ms at p95." },
+      { title: "Close the loop", body: "Every significant incident ends in a runbook and a root-cause write-up. That habit cut GEICO's repeat-incident rate by 43% and Uber's by 39% across 150+ production incidents a year at Uber." },
     ],
     stack: [
-      { name: "Provider abstraction", role: "One interface in front of model calls; the product never binds to a vendor." },
-      { name: "Token budgeting", role: "Per-request cost ceilings so a runaway prompt can't become a runaway bill." },
-      { name: "Response caching", role: "Repeat prompts served instantly — the cheapest call is the one you skip." },
-      { name: "Streaming + fallback", role: "Tokens stream as they arrive; a struggling provider fails over silently." },
+      { name: "OpenTelemetry", role: "Standard, portable instrumentation and collection." },
+      { name: "Datadog APM", role: "Distributed tracing and trace-level monitoring." },
+      { name: "Dashboards & alerting", role: "Custom telemetry views and structured alert pipelines." },
+      { name: "Runbooks & RCA", role: "Written resolution steps and root-cause documentation." },
+    ],
+    state: "In production",
+    links: { source: "", demo: "" },
+  },
+  {
+    id: "iac-suite",
+    title: "Terraform & Helm IaC Suite",
+    subtitle: "Environments you can rebuild from a commit",
+    role: "GEICO · Uber",
+    duration: "Infrastructure as Code · Reproducibility · Automation",
+    domains: ["cloud", "platform"] as DomainId[],
+    accent: "#8a6cc4", // violet
+    cover: "vector",
+    kind: "shipped",
+    hero: false,
+    featured: false,
+    problemLine: "Hand-built environments drift, and every new one is a day of manual, error-prone work.",
+    solutionLine: "Built Terraform and Helm automation suites that describe infrastructure and service releases as reviewed, versioned code.",
+    impactLine: "58% less provisioning and management overhead across 30+ services at GEICO and 20+ at Uber.",
+    logline:
+      "Infrastructure as code that makes environments boring: declared in version control, provisioned the same way every time, changed through review.",
+    results: [
+      { value: "−58%", label: "provisioning overhead · GEICO" },
+      { value: "30+", label: "distributed services · GEICO" },
+      { value: "−58%", label: "manual overhead · Uber" },
+      { value: "20+", label: "distributed services · Uber" },
+    ],
+    problem: {
+      business:
+        "Manual infrastructure work is slow, hard to audit, and the root of \u201Cit works in staging\u201D incidents. Teams lose days standing up environments that should take minutes.",
+      constraints:
+        "The automation must span dozens of services and several cloud targets (OCI-equivalent infrastructure, AWS EKS, GCP GKE), and changes have to go through review and change management.",
+      whyExistingFailed:
+        "Console clicks and one-off scripts leave no record and no repeatability. Environments drift apart, and nobody can say with confidence what is actually deployed.",
+      goal:
+        "Declare infrastructure in Terraform and releases in Helm so every environment is reproducible, reviewable, and cheap to create or change.",
+    },
+    architecture: {
+      nodes: [
+        { id: "repo", label: "Git repo", tech: "Source of truth", row: 0, purpose: "Infrastructure and release definitions, versioned and reviewed.", why: "If it isn't in the repo, it isn't part of the system." },
+        { id: "ci", label: "CI pipeline", tech: "GitHub Actions · Jenkins", row: 0, purpose: "Validates and plans every change automatically.", why: "Automated plans catch mistakes before they touch real infrastructure." },
+        { id: "terraform", label: "Terraform", tech: "Provisioning", row: 0, purpose: "Creates and updates cloud infrastructure from declarations.", why: "Declarative state makes provisioning repeatable and drift visible." },
+        { id: "helm", label: "Helm", tech: "Releases", row: 1, purpose: "Packages and deploys services onto Kubernetes.", why: "Charts make a service's deployment a versioned, parameterized artifact." },
+        { id: "env", label: "Environments", tech: "30+ services", row: 0, purpose: "The running infrastructure and services.", why: "Every environment is the output of the same code — not a snowflake." },
+      ],
+      edges: [
+        ["repo", "ci"],
+        ["ci", "terraform"],
+        ["ci", "helm"],
+        ["terraform", "env"],
+        ["helm", "env"],
+      ],
+      flow: ["repo", "ci", "terraform", "env"],
+    },
+    chapters: [
+      { title: "The repo is the environment", body: "Terraform describes the infrastructure and Helm describes the releases. Spinning up a new environment is applying the same code with different inputs, not repeating a runbook of manual steps." },
+      { title: "Review before apply", body: "Changes flow through CI and review, with a plan shown before anything is applied. That gives change management an audit trail and keeps risky edits visible." },
+      { title: "Less toil, measurably", body: "Standardizing provisioning across 30+ distributed services at GEICO and 20+ at Uber cut environment-provisioning and management overhead by 58% in each case." },
+    ],
+    stack: [
+      { name: "Terraform", role: "Declarative provisioning of cloud infrastructure." },
+      { name: "Helm", role: "Versioned, parameterized Kubernetes releases." },
+      { name: "CI/CD automation", role: "GitHub Actions and Jenkins validating and applying changes." },
+    ],
+    state: "In production",
+    links: { source: "", demo: "" },
+  },
+  {
+    id: "resilience-testing",
+    title: "Load & Fault-Injection Framework",
+    subtitle: "Break it on purpose, before production does",
+    role: "GEICO · Uber",
+    duration: "Load Testing · Fault Injection · Brown-Out Testing",
+    domains: ["reliability", "distributed"] as DomainId[],
+    accent: "#b8503f", // clay red
+    cover: "ledger",
+    kind: "shipped",
+    hero: false,
+    featured: false,
+    problemLine: "Systems that pass functional tests can still fall over the first time a dependency slows down or load doubles.",
+    solutionLine: "Built load, performance, and fault-injection test frameworks in Python and Go to find scaling limits and failure modes early.",
+    impactLine: "Surfaced 23 critical scalability bottlenecks at GEICO and 15 critical infrastructure vulnerabilities at Uber before they hit production.",
+    logline:
+      "A test framework that does what production eventually will — pushing load, injecting failures, and degrading dependencies — so the surprises happen in a test run instead of an incident.",
+    results: [
+      { value: "23", label: "critical bottlenecks surfaced · GEICO" },
+      { value: "15", label: "critical vulnerabilities surfaced · Uber" },
+    ],
+    problem: {
+      business:
+        "The most expensive failures are the ones nobody rehearsed. Finding a scaling limit or a brittle dependency in production means finding it in front of customers.",
+      constraints:
+        "Tests need realistic load and realistic failure, runnable repeatably against core infrastructure components, and cheap enough to run before every significant deployment.",
+      whyExistingFailed:
+        "Unit and integration tests assert correctness on the happy path. They say little about p99 latency under load, behavior during a brown-out, or recovery after a dependency fails.",
+      goal:
+        "Make performance, fault injection, and brown-out correctness repeatable tests with clear pass/fail signals, run ahead of production deployment.",
+    },
+    architecture: {
+      nodes: [
+        { id: "scenario", label: "Scenarios", tech: "Python · Go", row: 0, purpose: "Declared load profiles and failure scenarios.", why: "Scenarios as code make resilience testing repeatable and reviewable." },
+        { id: "load", label: "Load generator", tech: "Go", row: 0, purpose: "Drives realistic traffic at configurable scale.", why: "Go makes it cheap to generate high concurrency from a small footprint." },
+        { id: "inject", label: "Fault injector", tech: "Chaos", row: 1, purpose: "Introduces latency, errors, and dependency failures.", why: "Injecting failure deliberately shows whether recovery really works." },
+        { id: "target", label: "System under test", tech: "Core infra", row: 0, purpose: "The infrastructure component being exercised.", why: "Testing real components is the only way to find real limits." },
+        { id: "report", label: "Findings", tech: "Metrics · report", row: 0, purpose: "Captures bottlenecks, regressions, and correctness under brown-out.", why: "Findings become tickets before they become incidents." },
+      ],
+      edges: [
+        ["scenario", "load"],
+        ["scenario", "inject"],
+        ["load", "target"],
+        ["inject", "target"],
+        ["target", "report"],
+      ],
+      flow: ["scenario", "load", "target", "report"],
+    },
+    chapters: [
+      { title: "Load tells you where the limit is", body: "Driving production-shaped traffic at a component exposes where it saturates first. At GEICO that process surfaced 23 critical scalability bottlenecks in core infrastructure." },
+      { title: "Fault injection tests the recovery path", body: "Recovery code rarely runs, so it's rarely trusted. Injecting failures on purpose proves that failover and retries behave — and improved brown-out resilience across GEICO's core infrastructure components." },
+      { title: "Correctness while degraded", body: "At Uber the framework also checked that results stay correct during brown-outs, proactively surfacing 15 critical infrastructure vulnerabilities before deployment to core services." },
+    ],
+    stack: [
+      { name: "Python & Go test harness", role: "Scenario definitions and high-concurrency load generation." },
+      { name: "Fault injection", role: "Deliberate latency, error, and dependency failures." },
+      { name: "Brown-out correctness checks", role: "Verify behavior stays right when the system is degraded." },
+    ],
+    state: "In production",
+    links: { source: "", demo: "" },
+  },
+  {
+    id: "security-compliance",
+    title: "Multi-Tenant Security & Compliance",
+    subtitle: "Isolation and audit trails built into the platform",
+    role: "GEICO · Uber",
+    duration: "Encryption · RBAC · Audit Logging",
+    domains: ["security", "cloud"] as DomainId[],
+    accent: "#c69a3c", // amber
+    cover: "gateway",
+    kind: "shipped",
+    hero: false,
+    featured: false,
+    problemLine: "On a shared platform, one tenant's data and permissions have to stay invisible to every other tenant — and provably so.",
+    solutionLine: "Applied multi-tenant security controls: encryption, RBAC access policies, and compliance audit logging with documented remediation.",
+    impactLine: "Protected 500M+ monthly records at GEICO and $2.1B in annual transaction volume at Uber.",
+    logline:
+      "Security treated as a platform property — encrypted data, role-based access, and an audit trail — so compliance is something the system produces, not something people assemble before an audit.",
+    results: [
+      { value: "500M+", label: "monthly records protected · GEICO" },
+      { value: "$2.1B", label: "annual transaction volume protected · Uber" },
+      { value: "AES-256", label: "encryption · GEICO" },
+    ],
+    problem: {
+      business:
+        "Customer and financial data is the highest-stakes asset on the platform. A tenancy or access mistake is a breach, and a missing audit trail is a failed audit.",
+      constraints:
+        "Controls must apply uniformly across many services without slowing them, hold up in a multi-tenant environment, and generate evidence that compliance frameworks require.",
+      whyExistingFailed:
+        "Per-service, hand-rolled access checks drift and leave gaps; without centralized audit logging, answering \u201Cwho accessed what, and when?\u201D means reconstructing it after the fact.",
+      goal:
+        "Encrypt data (AES-256 at GEICO), enforce RBAC consistently, log for audit, and document every remediation so findings are tracked to closure.",
+    },
+    architecture: {
+      nodes: [
+        { id: "tenant", label: "Tenants", tech: "Multi-tenant", row: 0, purpose: "Distinct customers and teams sharing the platform.", why: "Isolation has to hold between tenants, not just between services." },
+        { id: "rbac", label: "RBAC policy", tech: "Access control", row: 0, purpose: "Role-based rules deciding who can do what.", why: "Central policy gives consistent, reviewable access decisions." },
+        { id: "crypto", label: "Encryption", tech: "AES-256", row: 1, purpose: "Protects data at rest and in transit.", why: "Encryption limits the blast radius of any single mistake." },
+        { id: "data", label: "Protected data", tech: "500M+ records / mo", row: 0, purpose: "The records and transactions being safeguarded.", why: "Everything above exists to keep this safe and accessible only as intended." },
+        { id: "audit", label: "Audit log", tech: "Compliance", row: 1, purpose: "Records access and changes for audit and remediation.", why: "Evidence turns compliance from a claim into something verifiable." },
+      ],
+      edges: [
+        ["tenant", "rbac"],
+        ["rbac", "data"],
+        ["crypto", "data"],
+        ["rbac", "audit"],
+        ["data", "audit"],
+      ],
+      flow: ["tenant", "rbac", "data", "audit"],
+    },
+    chapters: [
+      { title: "Access decisions in one place", body: "RBAC policies define roles once and are applied consistently across services, so permissions don't drift between teams and can be reviewed as a whole." },
+      { title: "Encrypt by default", body: "Data is protected with strong encryption — AES-256 at GEICO — so exposure of storage or traffic alone doesn't expose records. At GEICO that covers 500M+ records a month." },
+      { title: "Make compliance auditable", body: "Audit logging records who did what, and every finding gets a documented remediation plan. At Uber that governance covered $2.1B in annual transaction volume." },
+    ],
+    stack: [
+      { name: "Encryption (AES-256)", role: "Strong encryption protecting data across the platform." },
+      { name: "RBAC policies", role: "Consistent role-based access in a multi-tenant environment." },
+      { name: "Compliance audit logging", role: "Evidence of access and change, ready for review." },
+      { name: "Remediation documentation", role: "Every finding tracked and documented through to closure." },
     ],
     state: "In production",
     links: { source: "", demo: "" },
@@ -463,183 +811,12 @@ export const stories = [
    * metrics, no fake deployments, no company attribution.
    * ---------------------------------------------------------- */
   {
-    id: "notifications",
-    title: "Distributed Notification Platform",
-    subtitle: "One event, many channels, exactly once",
-    role: "System design",
-    duration: "Event-Driven · Fan-Out · Idempotency",
-    domains: ["distributed", "backend"] as DomainId[],
-    accent: "#4f8a99",
-    cover: "fanout",
-    kind: "concept",
-    hero: false,
-    featured: false,
-    problemLine: "One domain event must reach many channels exactly once, even as individual channels fail independently.",
-    solutionLine: "Designed event-driven fan-out delivery with per-user deduplication, fully decoupled from the producing service.",
-    impactLine: "A retry re-delivers safely, and a single channel outage never blocks the rest.",
-    logline:
-      "A design for turning a single domain event into many channel deliveries — fanned out, de-duplicated, and independent, so one slow channel never holds up the rest.",
-    problem: {
-      business:
-        "Products send the same event across email, push, and SMS. Users hate duplicates, and a single failing channel shouldn't delay the others.",
-      constraints:
-        "Delivery has to be at-least-once at the transport but effectively exactly-once to the user, across channels that fail independently.",
-      whyExistingFailed:
-        "Sending inline from the producing service couples it to every channel's latency and failure mode, and retries there cause duplicate sends.",
-      goal:
-        "Decouple producing an event from delivering it, dedupe per user-and-event, and let each channel scale and fail on its own.",
-    },
-    architecture: {
-      nodes: [
-        { id: "event", label: "Event", tech: "Event log", row: 0, purpose: "A domain event is published once.", why: "The producer's job ends at 'it happened' — not 'it was delivered'." },
-        { id: "router", label: "Router", tech: "Consumer", row: 0, purpose: "Reads the event and looks up user channel preferences.", why: "Preferences decide which channels even apply for this user." },
-        { id: "dedupe", label: "Dedupe", tech: "Shared store", row: 1, purpose: "Drops repeats using an event-plus-user key.", why: "At-least-once transport becomes effectively once to the user." },
-        { id: "email", label: "Email", tech: "Worker", row: 0, purpose: "Delivers via the email provider.", why: "Isolated so its latency can't stall push or SMS." },
-        { id: "push", label: "Push", tech: "Worker", row: 1, purpose: "Delivers device push notifications.", why: "Own retry/backoff independent of other channels." },
-      ],
-      edges: [
-        ["event", "router"],
-        ["router", "dedupe"],
-        ["router", "email"],
-        ["router", "push"],
-        ["dedupe", "email"],
-        ["dedupe", "push"],
-      ],
-      flow: ["event", "router", "dedupe", "email"],
-    },
-    chapters: [
-      { title: "Fan-out, not inline", body: "The producing service publishes one event and moves on. A router consumer decides which channels apply and hands work to per-channel workers. No product code ever waits on a delivery provider." },
-      { title: "Dedupe on event + user", body: "Each delivery checks a dedupe key built from the event id and user id, held in a shared store. At-least-once transport plus a dedupe check gives the user effectively exactly-once — even when a worker retries." },
-      { title: "Channels fail alone", body: "Email, push, and SMS are separate workers with their own backoff. An outage in one drains into its own retry queue while the others keep delivering." },
-    ],
-    stack: [
-      { name: "Event-driven fan-out", role: "One published event, delivered independently to each channel." },
-      { name: "Per-user dedupe", role: "At-least-once transport becomes effectively once to the user." },
-      { name: "Isolated channel workers", role: "One channel's outage drains into its own retry queue, alone." },
-    ],
-    state: "Concept · system design",
-    links: { source: "", demo: "" },
-  },
-  {
-    id: "rag-search",
-    title: "RAG Knowledge Search",
-    subtitle: "Answers grounded in your own documents",
-    role: "System design",
-    duration: "Semantic Retrieval · Grounding · Relevance",
-    domains: ["ai", "data"] as DomainId[],
-    accent: "#6d78c4",
-    cover: "vector",
-    kind: "concept",
-    hero: false,
-    featured: false,
-    problemLine: "An LLM answering from its own memory invents facts about your docs.",
-    solutionLine: "Retrieve the relevant passages first, then let the model answer only from them.",
-    impactLine: "Answers stay grounded in real sources, with citations back to the passage.",
-    logline:
-      "A retrieval-augmented design that grounds a model's answers in your own documents — retrieve first, rerank, then answer only from what was retrieved, with citations.",
-    problem: {
-      business:
-        "Teams want to ask questions of their own knowledge base, but a raw LLM confidently invents answers it can't source.",
-      constraints:
-        "Documents change; answers must cite real passages; and retrieval has to be fast enough to sit in front of a chat response.",
-      whyExistingFailed:
-        "Prompting the model with the whole corpus doesn't fit the context window, and asking it to 'just answer' produces ungrounded, unciteable text.",
-      goal:
-        "Retrieve the few most relevant passages, rerank them, and constrain the model to answer only from that evidence — with links back to the source.",
-    },
-    architecture: {
-      nodes: [
-        { id: "query", label: "Query", tech: "App", row: 0, purpose: "A user question enters the pipeline.", why: "Everything downstream serves answering this one question well." },
-        { id: "embed", label: "Embed", tech: "Model", row: 0, purpose: "Turns the query into a vector.", why: "Semantic search needs the question in the same space as the documents." },
-        { id: "vector", label: "Vector DB", tech: "Index", row: 1, purpose: "Finds nearest passages by similarity.", why: "Approximate nearest-neighbor makes retrieval fast at scale." },
-        { id: "rerank", label: "Rerank", tech: "Cross-enc", row: 0, purpose: "Reorders candidates by true relevance.", why: "Vector recall is broad; reranking sharpens precision before the model sees it." },
-        { id: "answer", label: "Answer", tech: "LLM", row: 0, purpose: "Writes an answer from the retrieved passages only.", why: "Grounding the model in evidence is what stops it from inventing." },
-      ],
-      edges: [
-        ["query", "embed"],
-        ["embed", "vector"],
-        ["vector", "rerank"],
-        ["rerank", "answer"],
-      ],
-      flow: ["query", "embed", "vector", "rerank", "answer"],
-    },
-    chapters: [
-      { title: "Retrieve before you answer", body: "The question is embedded and matched against a vector index of document chunks. The model never sees the whole corpus — only the handful of passages most likely to hold the answer." },
-      { title: "Rerank for precision", body: "Vector search casts a wide net. A cross-encoder reranker then scores each candidate against the actual question, so the passages that reach the model are the ones that truly matter." },
-      { title: "Ground and cite", body: "The model is instructed to answer only from the retrieved passages and to cite them. If the evidence isn't there, the honest answer is 'I don't know' — not a confident invention." },
-    ],
-    stack: [
-      { name: "Embeddings", role: "Map queries and documents into one vector space." },
-      { name: "Vector DB", role: "Approximate nearest-neighbor passage retrieval." },
-      { name: "LLM", role: "Answers, constrained to the retrieved evidence." },
-    ],
-    state: "Concept · system design",
-    links: { source: "", demo: "" },
-  },
-  {
-    id: "feature-flags",
-    title: "Feature Flag Service",
-    subtitle: "Ship dark, roll out slow, kill fast",
-    role: "System design",
-    duration: "Feature Gating · Low Latency · Live Config",
-    domains: ["backend"] as DomainId[],
-    accent: "#c69a3c",
-    cover: "toggle",
-    kind: "concept",
-    hero: false,
-    featured: false,
-    problemLine: "A risky feature needs a kill switch that works in seconds, not a redeploy.",
-    solutionLine: "Central rules evaluated at the edge, cached, and pushed to SDKs live.",
-    impactLine: "Roll out to 1% then 100% — or turn it off instantly — without shipping code.",
-    logline:
-      "A design for decoupling release from deploy: features ship dark, roll out by percentage or cohort, and can be killed in seconds — all without a redeploy.",
-    problem: {
-      business:
-        "Releasing a feature by deploying it means every rollback is a redeploy. Risky changes need a faster safety valve.",
-      constraints:
-        "Flag checks happen on the hot path of every request, so evaluation must be near-instant and must not add a network hop per check.",
-      whyExistingFailed:
-        "Hardcoded config requires a redeploy to change, and a naive remote lookup per request adds latency to everything.",
-      goal:
-        "Evaluate targeting rules centrally, cache the decisions at the edge, and push updates to SDKs so a flag flips live.",
-    },
-    architecture: {
-      nodes: [
-        { id: "admin", label: "Console", tech: "UI", row: 0, purpose: "Where flags and targeting rules are defined.", why: "Non-engineers can flip a flag without touching code." },
-        { id: "rules", label: "Rules", tech: "Engine", row: 0, purpose: "Evaluates who a flag is on for.", why: "Percentage and cohort targeting live in one consistent place." },
-        { id: "cache", label: "Edge cache", tech: "In-memory store", row: 1, purpose: "Holds current flag state near the app.", why: "A flag check must be local and instant, not a network round-trip." },
-        { id: "sdk", label: "SDK", tech: "Client", row: 0, purpose: "Evaluates flags in-process against cached rules.", why: "In-process checks keep the hot path free of per-request lookups." },
-        { id: "stream", label: "Live push", tech: "Stream", row: 1, purpose: "Streams rule changes to every SDK.", why: "A kill switch has to take effect in seconds, everywhere." },
-      ],
-      edges: [
-        ["admin", "rules"],
-        ["rules", "cache"],
-        ["cache", "sdk"],
-        ["rules", "stream"],
-        ["stream", "sdk"],
-      ],
-      flow: ["admin", "rules", "cache", "sdk"],
-    },
-    chapters: [
-      { title: "Release ≠ deploy", body: "Code ships dark behind a flag that's off. Turning the feature on is a rule change, not a deploy — which means turning it off is just as fast." },
-      { title: "Evaluate in-process", body: "SDKs cache the current rules and evaluate flags locally. A flag check costs a map lookup, not a network hop, so it's safe to put on the hottest paths." },
-      { title: "Kill in seconds", body: "Rule changes stream to every SDK. When a rollout goes wrong, flipping the kill switch propagates in seconds — no redeploy, no waiting." },
-    ],
-    stack: [
-      { name: "Rules engine", role: "Percentage and cohort targeting in one place." },
-      { name: "Edge cache", role: "Current flag state held near the app, checked in-process." },
-      { name: "In-process evaluation", role: "Flags resolve as a local lookup, kept fresh by a live stream." },
-    ],
-    state: "Concept · system design",
-    links: { source: "", demo: "" },
-  },
-  {
     id: "analytics-pipeline",
     title: "Real-time Analytics Pipeline",
     subtitle: "From raw events to live dashboards",
     role: "System design",
     duration: "Event-Driven · Stream Processing · Real-Time",
-    domains: ["distributed", "data"] as DomainId[],
+    domains: ["distributed", "observability"] as DomainId[],
     accent: "#4f9a86",
     cover: "stream",
     kind: "concept",
@@ -695,7 +872,7 @@ export const stories = [
     subtitle: "One front door for many services",
     role: "System design",
     duration: "Routing · Auth · Limits",
-    domains: ["backend", "distributed"] as DomainId[],
+    domains: ["platform", "security"] as DomainId[],
     accent: "#5f7fa8",
     cover: "gateway",
     kind: "concept",
@@ -751,7 +928,7 @@ export const stories = [
     subtitle: "Find the one line that explains the outage",
     role: "System design",
     duration: "Ship · Index · Query",
-    domains: ["data", "cloud"] as DomainId[],
+    domains: ["observability", "cloud"] as DomainId[],
     accent: "#9a7f5c",
     cover: "logstream",
     kind: "concept",
@@ -808,100 +985,129 @@ export type Story = (typeof stories)[number];
 
 /* --- SEASONS (experience as a documentary) ----------------- */
 
-// Experience described at a high, architectural level — problems solved and
-// solutions designed from a systems perspective. No tech-stack lists, no
-// low-level bullets. `focus` holds problem→solution pairs; `achievements` are
-// the compact high-level statements used in Recruiter Mode.
+// Experience from the résumé. `focus` holds problem→solution pairs;
+// `achievements` are the compact statements used in Recruiter Mode;
+// `stats` are headline numbers; `stack` the technologies used.
 export const seasons = [
   {
-    id: "pwc",
-    season: "S3",
-    company: "PwC",
+    id: "geico",
+    season: "S2",
+    company: "GEICO",
     role: "Software Engineer",
     period: "May 2025 — Present",
     accent: "#5f7fa8",
-    logline: "Engineering a product platform to be fast, measurable, and quick to evolve.",
+    logline: "A horizontally scalable compute platform that's fast, self-healing, and observable.",
     summary:
-      "Own the architecture and performance of a high-traffic product platform. The work splits across two fronts: driving latency down so the platform stays responsive under real load, and building the internal leverage — a modular platform foundation, an experimentation capability, and automated delivery — that lets the product evolve quickly without regressing.",
+      "Architect and operate distributed compute and infrastructure platforms for enterprise-scale workloads. The work spans a Java 21 control plane orchestrating 8M+ daily transactions at sub-18ms p95, Go and Kubernetes automation that keeps 40+ production microservices at 99.98% uptime, a Linux-based container runtime platform across 500+ service instances, and the Kafka, observability, IaC, and security layers that make it all reliable — alongside SRE and platform teams in Agile sprints.",
+    stats: [
+      { value: "8M+", label: "daily transactions · sub-18ms p95" },
+      { value: "99.98%", label: "uptime across 40+ microservices" },
+      { value: "500K+", label: "Kafka events/sec · 99.97% delivery" },
+      { value: "−51%", label: "MTTR via OpenTelemetry + Datadog" },
+    ],
     focus: [
       {
         problem:
-          "Too much work sat on the critical path, and every new capability slowed the delivery lifecycle as complexity compounded.",
+          "Enterprise-scale transaction volume needed a compute platform that could scale horizontally without the orchestration layer becoming the bottleneck.",
         solution:
-          "Re-architected the platform around a modular, composable foundation that cut latency and shortened the feedback loop for every change that followed.",
+          "Architected a horizontally scalable Java 21 distributed compute platform with a control plane and distributed state management, handling 8M+ daily transactions at sub-18ms p95.",
       },
       {
         problem:
-          "Changes were shipping without a dependable way to measure their real-world effect on users.",
+          "Failures in production microservices depended on people noticing and responding, stretching outages and risking cascades.",
         solution:
-          "Built an experimentation capability so changes are validated against real usage before they ship — reducing drop-off and turning releases into measured bets, not guesses.",
+          "Engineered a self-healing automation layer in Go on Kubernetes — automatic failover, replication, and recovery-oriented restart policies — delivering 99.98% uptime across 40+ microservices.",
+      },
+      {
+        problem:
+          "Provisioning and running workloads varied by team, slowing delivery and making operations inconsistent across hundreds of services.",
+        solution:
+          "Built a Linux-based container runtime management platform on Docker and Kubernetes schedulers, standardizing orchestration across 500+ containerized instances and cutting provisioning time by 63%.",
+      },
+      {
+        problem:
+          "Event data had to move at very high volume across regions without loss, and incidents had to be understood and repaired quickly.",
+        solution:
+          "Developed a fault-tolerant Kafka pipeline (500K+ events/sec, 99.97% delivery, zero data loss guarantees) and an OpenTelemetry + Datadog APM observability stack that cut MTTR by 51%.",
       },
     ],
     achievements: [
-      "Architected a high-traffic product platform, driving latency down so it stays responsive under real load.",
-      "Established a modular platform foundation that accelerated the delivery lifecycle and shortened feedback loops.",
-      "Built experimentation and automated delivery so changes ship measured, with regressions caught before release.",
+      "Architected a horizontally scalable Java 21 compute platform with a control plane, handling 8M+ daily transactions at sub-18ms p95.",
+      "Engineered a Go/Kubernetes self-healing layer — automatic failover, replication, recovery-oriented restarts — for 99.98% uptime across 40+ microservices.",
+      "Built a Linux container runtime platform standardizing 500+ containerized services and cutting provisioning time by 63%.",
+      "Developed a fault-tolerant Kafka pipeline: 500K+ events/sec, 99.97% delivery reliability, zero data loss guarantees.",
+      "Surfaced 23 critical scalability bottlenecks with a Python/Go load and fault-injection framework.",
+      "Cut MTTR by 51% (OpenTelemetry + Datadog APM) and repeat incidents by 43% (runbooks and RCAs).",
+      "Built Terraform/Helm IaC suites for 30+ services (−58% provisioning overhead) and multi-tenant security controls protecting 500M+ monthly records.",
+      "Collaborated with SRE and platform teams across Agile sprints to deliver 10 reliability-critical infrastructure features.",
+    ],
+    stack: [
+      "Java 21",
+      "Go",
+      "Python",
+      "Kubernetes",
+      "Docker",
+      "Kafka",
+      "Terraform",
+      "Helm",
+      "OpenTelemetry",
+      "Datadog APM",
     ],
   },
   {
-    id: "ibm",
-    season: "S2",
-    company: "IBM",
-    role: "Software Engineer",
-    period: "Feb 2023 — Dec 2023",
-    accent: "#c66a3c",
-    logline: "High-concurrency systems that stay consistent under load.",
-    summary:
-      "Designed and optimized the performance of high-concurrency microservices, ensuring system-level transactional consistency as load climbed. The focus was correctness under concurrency — guaranteeing no operation is applied twice — paired with database efficiency and end-to-end observability that turned incident response from guesswork into a traceable path.",
-    focus: [
-      {
-        problem:
-          "Under heavy concurrent load, the same operation could be applied more than once, threatening the integrity of transactional data across services.",
-        solution:
-          "Designed idempotent request handling backed by a fast deduplication layer, so retries and concurrency never produced duplicate writes.",
-      },
-      {
-        problem:
-          "When something broke across distributed services, diagnosing the cause was slow, stretching incident response and time-to-repair.",
-        solution:
-          "Instrumented end-to-end distributed tracing and optimized database access patterns, giving incidents a clear causal path and cutting mean-time-to-repair.",
-      },
-    ],
-    achievements: [
-      "Designed and optimized high-concurrency microservices, holding transactional consistency as load scaled.",
-      "Guaranteed correctness under concurrency through idempotent handling that prevents duplicate operations across services.",
-      "Cut mean-time-to-repair by instrumenting end-to-end distributed tracing and streamlining data access under load.",
-    ],
-  },
-  {
-    id: "infosys",
+    id: "uber",
     season: "S1",
-    company: "Infosys",
+    company: "Uber",
     role: "Software Engineer",
-    period: "Nov 2021 — Jan 2023",
-    accent: "#5c9a7c",
-    logline: "Real-time systems: fast under load, correct under failure.",
+    period: "Aug 2021 — Dec 2023",
+    accent: "#c66a3c",
+    logline: "Marketplace infrastructure that stays fast, correct, and up across regions.",
     summary:
-      "Owned reliability and performance for real-time data systems absorbing very high daily event volume. Rebuilt ingestion around partitioned, parallel consumption to multiply throughput, and hardened asynchronous processing so failures recover on their own instead of cascading downstream — systems that stay fast under load, consistent under failure, and dependable across the full delivery lifecycle.",
+      "Built compute and runtime infrastructure for Uber's marketplace: a Go-based control plane scheduling 400K+ daily marketplace events at sub-15ms p95 on Linux-based multi-region clusters, a self-healing Kubernetes runtime that cut cascading-failure incidents by 47%, and a Kafka pipeline moving 500K+ events per second with sub-5 second propagation. Also owned observability, IaC, security, and incident response — including participating in the on-call rotation for core compute and storage infrastructure.",
+    stats: [
+      { value: "400K+", label: "daily events · sub-15ms p95" },
+      { value: "−47%", label: "cascading-failure incidents" },
+      { value: "500K+", label: "Kafka events/sec · 99.94% delivery" },
+      { value: "150+", label: "production incidents resolved" },
+    ],
     focus: [
       {
         problem:
-          "Real-time pipelines had to keep pace with very high daily event volume without falling behind or destabilizing under bursty, uneven load.",
+          "Marketplace traffic depended on a compute layer that had to schedule work quickly and span regions on Linux clusters.",
         solution:
-          "Restructured ingestion around partitioned, parallel consumption, multiplying throughput several-fold while keeping progress and ordering predictable.",
+          "Built a Go-based distributed compute infrastructure platform with control plane scheduling, processing 400K+ daily marketplace events at sub-15ms p95 across multi-region clusters.",
       },
       {
         problem:
-          "Asynchronous workloads failed intermittently, and unhandled faults threatened silent data loss and inconsistent downstream state.",
+          "A failure in one dependency could cascade across multi-region infrastructure, turning small incidents into large ones.",
         solution:
-          "Engineered resilient processing with graduated retry and backoff, so transient failures recover on their own and effective failure rates stay negligible.",
+          "Engineered a self-healing Kubernetes runtime layer with automatic failover, replication, and circuit-breaker patterns, reducing cascading-failure incidents by 47%.",
+      },
+      {
+        problem:
+          "Backend workloads were scheduled inconsistently, slowing deployments, while event data had to cross regions quickly and reliably.",
+        solution:
+          "Developed a Linux container runtime orchestration framework (−47% deployment time across 20+ services) and a Kafka event pipeline with cross-region replication: 500K+ events/sec, sub-5s propagation, 99.94% delivery.",
+      },
+      {
+        problem:
+          "Hidden infrastructure risks and recurring incidents threatened the marketplace's reliability and security posture.",
+        solution:
+          "Surfaced 15 critical vulnerabilities pre-deployment with a load and brown-out test framework, and resolved 150+ production incidents annually with runbooks and RCAs that cut repeat incidents by 39%.",
       },
     ],
     achievements: [
-      "Turned brittle real-time pipelines into dependable infrastructure that holds throughput under peak load and self-corrects under failure.",
-      "Accelerated query experiences by engineering high-performance indexing and retrieval that collapses the wait between request and result.",
-      "Locked in correctness across the delivery lifecycle with broad automated end-to-end coverage, keeping integrations clean as the system evolved.",
+      "Built a Go-based compute platform with control plane scheduling: 400K+ daily marketplace events at sub-15ms p95 on Linux-based multi-region clusters.",
+      "Engineered a self-healing Kubernetes runtime layer that cut cascading-failure incidents by 47% across multi-region infrastructure.",
+      "Developed a Linux container runtime orchestration framework, standardizing 20+ backend services and cutting deployment time by 47%.",
+      "Designed a Kafka event pipeline with cross-region replication: 500K+ events/sec, sub-5s propagation, 99.94% delivery reliability.",
+      "Surfaced 15 critical infrastructure vulnerabilities before deployment through a Go/Python load and brown-out test framework.",
+      "Built a Datadog APM stack with custom telemetry dashboards and structured alerting: trace-level monitoring across 3M+ daily active users at sub-400ms p95 dashboard load.",
+      "Applied multi-tenant security controls (encryption, RBAC, audit logging) protecting $2.1B in annual transaction volume.",
+      "Resolved 150+ production incidents annually through runbooks and RCAs, reducing repeat incident rate by 39%.",
+      "Participated in the on-call rotation for core compute and storage infrastructure, with zero maintenance-window customer impact across quarterly support cycles.",
     ],
+    stack: ["Go", "Python", "Kubernetes", "Docker", "Kafka", "Terraform", "Datadog APM", "Linux"],
   },
 ] as const;
 
@@ -910,7 +1116,7 @@ export const seasons = [
 export const education = [
   {
     id: "gmu",
-    degree: "M.S., Computer Science",
+    degree: "Master of Science in Computer Science",
     school: "George Mason University",
     location: "Fairfax, VA",
     period: "Jan 2024 — Dec 2025",
@@ -935,12 +1141,12 @@ export const about = {
   overline: "About",
   title: "I build for the day it breaks — not the day it demos.",
   lede: "Most software works on the happy path. I spend my time on the other one — the 3 a.m. spike, the retry storm, the dependency having a bad day. The systems I'm proud of aren't the ones that never fail; they're the ones that fail in ways you can see, contain, and recover from.",
-  body: "That turns into a way of working. I start from the failure and design backward, so the good day takes care of itself. I'd rather ship something simple and correct than clever and occasionally wrong. And I try to leave every system more legible than I found it — explicit states, honest names, a path you can actually trace — so the next engineer can move without fear.",
+  body: "That turns into a way of working. I start from the failure and design backward, so the good day takes care of itself. I'd rather ship something simple and correct than clever and occasionally wrong. And I try to leave every system more legible than I found it — explicit states, honest names, runbooks that actually get used — so the next engineer, or the next on-call, can move without fear.",
   principles: [
     { k: "01", title: "Design from the failure backward", body: "Start at what breaks under load, then work back to the architecture. The happy path takes care of itself." },
     { k: "02", title: "Correctness over cleverness", body: "Simple and right beats clever and occasionally wrong — every single time." },
-    { k: "03", title: "Every dependency has a bad day", body: "Databases, queues, models — budget for their failure before it arrives, not after." },
-    { k: "04", title: "Make it legible", body: "Explicit states and traceable paths, so the next person can change it without fear." },
+    { k: "03", title: "Every dependency has a bad day", body: "Brokers, databases, whole regions — budget for their failure before it arrives, not after." },
+    { k: "04", title: "Make it legible", body: "Explicit states, traceable requests, and runbooks written after every incident — so the next person can change it without fear." },
     { k: "05", title: "Latency is a feature", body: "Fast enough isn't a nice-to-have — it's part of whether the thing is usable at all." },
   ],
 } as const;

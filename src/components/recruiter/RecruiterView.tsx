@@ -173,7 +173,7 @@ export function RecruiterView({
               Let&apos;s talk.
             </h3>
             <p className="mt-2 max-w-md text-[14px] leading-relaxed" style={{ color: "var(--text-dim)" }}>
-              Open to backend, distributed systems, and AI-integration roles. The fastest way to reach me is email.
+              Open to infrastructure, platform, and distributed systems roles. The fastest way to reach me is email.
             </p>
             <div className="mt-6">
               <ActionButtons showCopy />
@@ -291,7 +291,7 @@ function ExperienceCard({ season, index }: { season: (typeof seasons)[number]; i
       </div>
 
       <ul className="mt-4 flex flex-col gap-2">
-        {season.achievements.map((a) => (
+        {season.achievements.slice(0, 4).map((a) => (
           <li key={a} className="flex gap-2.5 text-[13.5px] leading-snug" style={{ color: "var(--text-dim)" }}>
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ background: season.accent }} />
             {a}
@@ -306,6 +306,14 @@ function ExperienceCard({ season, index }: { season: (typeof seasons)[number]; i
         className="overflow-hidden"
       >
         <div className="mt-4 flex flex-col gap-4 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+          <ul className="flex flex-col gap-2">
+            {season.achievements.slice(4).map((a) => (
+              <li key={a} className="flex gap-2.5 text-[13.5px] leading-snug" style={{ color: "var(--text-dim)" }}>
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ background: season.accent }} />
+                {a}
+              </li>
+            ))}
+          </ul>
           <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-dim)" }}>
             {season.summary}
           </p>

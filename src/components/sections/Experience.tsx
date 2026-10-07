@@ -6,8 +6,8 @@ import { seasons } from "@/data/content";
 
 /**
  * Experience — a career as seasons of a documentary. Each company is a season;
- * opening it reveals its episodes, each a real engineering challenge with the
- * investigation, implementation, outcome, and the lesson it left behind.
+ * opening it reveals the headline numbers, the problems it solved, and the
+ * technologies behind them.
  */
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -26,7 +26,7 @@ export function Experience() {
       >
         <span className="overline">Experience</span>
         <h2 className="title-section mt-4" style={{ maxWidth: "20ch" }}>
-          Three seasons of building things that had to stay up.
+          Two seasons of building things that had to stay up.
         </h2>
       </motion.div>
 
@@ -84,6 +84,27 @@ export function Experience() {
                         {s.summary}
                       </p>
 
+                      {/* headline numbers */}
+                      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+                        {s.stats.map((st) => (
+                          <div
+                            key={st.label}
+                            className="rounded-2xl p-5"
+                            style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+                          >
+                            <div
+                              className="font-display"
+                              style={{ fontSize: "30px", lineHeight: 1, letterSpacing: "-0.03em", color: s.accent }}
+                            >
+                              {st.value}
+                            </div>
+                            <div className="mt-2 text-[12px] leading-snug" style={{ color: "var(--text-dim)" }}>
+                              {st.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
                       {/* problem → solution pairs */}
                       <div className="mt-8 grid gap-4 md:grid-cols-2">
                         {s.focus.map((f, i) => (
@@ -112,6 +133,15 @@ export function Experience() {
                               </p>
                             </div>
                           </div>
+                        ))}
+                      </div>
+
+                      {/* technologies */}
+                      <div className="mt-8 flex flex-wrap gap-2">
+                        {s.stack.map((t) => (
+                          <span key={t} className="pill">
+                            {t}
+                          </span>
                         ))}
                       </div>
                     </div>

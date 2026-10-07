@@ -65,6 +65,9 @@ export function ProjectCaseStudy({
   }, [initialSection]);
 
   const problem = story.problem;
+  // Only shipped stories carry headline results; concepts don't.
+  const results: readonly { value: string; label: string }[] =
+    (story as { results?: readonly { value: string; label: string }[] }).results ?? [];
 
   // Reset the overlay to the top before closing so the shared-element morph
   // back to the card always starts from an on-screen position (otherwise,
@@ -170,6 +173,29 @@ export function ProjectCaseStudy({
 
         {/* BODY */}
         <div className="frame-tight pb-40 pt-20">
+          {/* RESULTS — headline numbers, tagged with where they came from */}
+          {results.length > 0 && (
+            <div className="mb-20 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {results.map((r) => (
+                <div
+                  key={`${r.value}-${r.label}`}
+                  className="rounded-2xl p-5"
+                  style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+                >
+                  <div
+                    className="font-display"
+                    style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", lineHeight: 1, letterSpacing: "-0.03em", color: story.accent }}
+                  >
+                    {r.value}
+                  </div>
+                  <div className="mt-2 text-[12px] leading-snug" style={{ color: "var(--text-dim)" }}>
+                    {r.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* THE PROBLEM */}
           <Section label="01 — The Problem" title="Why this needed to exist">
             <div className="grid gap-8 md:grid-cols-2">
