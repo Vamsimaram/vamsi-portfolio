@@ -137,9 +137,6 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         <span className="text-xs" style={{ color: "var(--text-faint)" }}>
           Software Engineer
         </span>
-        <span className="text-xs" style={{ color: "var(--text-faint)" }}>
-          Available for engineering work
-        </span>
       </motion.div>
     </motion.div>
   );

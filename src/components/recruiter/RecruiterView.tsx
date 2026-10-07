@@ -173,7 +173,7 @@ export function RecruiterView({
               Let&apos;s talk.
             </h3>
             <p className="mt-2 max-w-md text-[14px] leading-relaxed" style={{ color: "var(--text-dim)" }}>
-              Open to infrastructure, platform, and distributed systems roles. The fastest way to reach me is email.
+              The fastest way to reach me is email.
             </p>
             <div className="mt-6">
               <ActionButtons showCopy />
