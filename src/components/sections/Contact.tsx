@@ -97,7 +97,6 @@ export function Contact() {
 
       <div className="mt-20 flex items-center justify-between border-t pt-8 font-mono text-xs" style={{ borderColor: "var(--border)", color: "var(--text-faint)" }}>
         <span>{siteConfig.name}</span>
-        <span>Open to opportunities</span>
       </div>
     </section>
   );
